@@ -223,6 +223,9 @@ interface PixelTreeStageProps {
   levelTargets?: Partial<LevelTargets> | null;
   forcedLevel?: 1 | 2 | 3 | 4 | 5 | null;
   isWatering?: boolean;
+  plantHappy?: boolean;
+  toastText?: string | null;
+  heightClass?: string;
   slimeConfig?: SlimeConfig;
   lang?: 'th' | 'en';
   height?: number;
@@ -252,6 +255,9 @@ export function PixelTreeStage({
   levelTargets,
   forcedLevel = null,
   isWatering = false,
+  plantHappy = false,
+  toastText = null,
+  heightClass = '',
   slimeConfig,
   lang = 'th',
   height = 310,
@@ -318,7 +324,7 @@ export function PixelTreeStage({
       className="g2v-tree-stage w-full"
       style={{ ['--accent' as string]: meta.color }}
     >
-      <div className="stage" data-level={lvl} style={customBgStyle}>
+      <div className={`stage ${heightClass}`} data-level={lvl} style={customBgStyle}>
         {/* Sky & Natural Atmosphere */}
         <div className="sun-orb" />
         <div className="sky-stars">
@@ -422,7 +428,7 @@ export function PixelTreeStage({
               <PixelSlimeCanvas
                 config={slimeConfig}
                 pxSize={3}
-                happy={isWatering}
+                happy={isWatering || plantHappy}
               />
 
               {/* Pixel Watering Stream from Slime to Tree */}
@@ -468,6 +474,12 @@ export function PixelTreeStage({
             )}
           </div>
         </div>
+
+        {toastText && (
+          <div className="pointer-events-none absolute top-11 left-1/2 -translate-x-1/2 z-30 rounded-full bg-emerald-600/95 px-3 py-1 text-xs font-extrabold text-white shadow-lg border border-white/40 animate-bounce">
+            {toastText}
+          </div>
+        )}
 
         {/* Level-up Flash Overlay */}
         <div className={`levelup-flash ${flashActive ? 'active' : ''}`} />
