@@ -181,7 +181,7 @@ export default function AdminRewards() {
                   className="bg-card border border-border/50 rounded-2xl md:rounded-[2rem] p-4 md:p-5 relative group hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-1"
                 >
                   {/* ปุ่มแก้ไข/ลบ */}
-                  <div className="absolute top-3 right-3 flex gap-2 sm:opacity-0 group-hover:opacity-100 transition-all z-10">
+                  <div className="absolute top-3 right-3 flex gap-2 z-10">
                     <button
                       onClick={() => openForm(reward)}
                       className="p-2 bg-card/90 dark:bg-slate-800/90 shadow-md border border-border rounded-lg text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-colors"

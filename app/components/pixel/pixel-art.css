@@ -1,0 +1,719 @@
+/* ============================================================
+   Green2Value (G2V) - Agenda 02: Pixel Art Animations
+   Shared keyframes for Shield Ranks, Pixel Slime, Tree & Wooden Icons
+   ============================================================ */
+
+.pixel-art-crisp {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Shield Rank Animations */
+@keyframes g2vFloatSlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes g2vFloatMedium {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes g2vFloatHero {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-8px) scale(1.04); }
+}
+
+@keyframes g2vMythicFloat {
+  0%, 100% { transform: translateY(0) scale(1); }
+  25% { transform: translateY(-6px) scale(1.05); }
+  50% { transform: translateY(-10px) scale(1.08); }
+  75% { transform: translateY(-4px) scale(1.03); }
+}
+
+@keyframes g2vMythicGlow {
+  0% { filter: drop-shadow(0 0 12px #f43f5e) drop-shadow(0 0 24px #fde047); }
+  33% { filter: drop-shadow(0 0 14px #38bdf8) drop-shadow(0 0 28px #4ade80); }
+  66% { filter: drop-shadow(0 0 14px #c084fc) drop-shadow(0 0 28px #f472b6); }
+  100% { filter: drop-shadow(0 0 12px #f43f5e) drop-shadow(0 0 24px #fde047); }
+}
+
+@keyframes g2vMythicBorder {
+  0% { border-color: #f43f5e; }
+  25% { border-color: #fde047; }
+  50% { border-color: #38bdf8; }
+  75% { border-color: #c084fc; }
+  100% { border-color: #f43f5e; }
+}
+
+@keyframes g2vPulseStep {
+  0%, 100% { transform: scale(0.92); opacity: 0.7; }
+  50% { transform: scale(1.12); opacity: 1; }
+}
+
+@keyframes g2vGlintSweep {
+  0%, 60% { transform: translateX(-140%); }
+  100% { transform: translateX(140%); }
+}
+
+@keyframes g2vSpinStep {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes g2vSpinStepReverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes g2vSparkFlash {
+  0%, 70%, 100% { opacity: 0; }
+  20%, 40% { opacity: 1; }
+}
+
+@keyframes g2vShockwave {
+  0% { width: 40px; height: 40px; opacity: 0.9; }
+  100% { width: 136px; height: 136px; opacity: 0; }
+}
+
+@keyframes g2vRisePixel {
+  0% { transform: translateY(0) scale(1); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(-110px) scale(0.5); opacity: 0; }
+}
+
+/* Slime & Plant Animations */
+@keyframes g2vSlimeBounce {
+  0%, 100% {
+    transform: translateY(0) scaleX(var(--slime-squash-x, 1.14)) scaleY(var(--slime-squash-y, 0.86));
+  }
+  30% {
+    transform: translateY(var(--slime-bounce-y, -14px)) scaleX(var(--slime-stretch-x, 0.9)) scaleY(var(--slime-stretch-y, 1.12));
+  }
+  55% {
+    transform: translateY(calc(var(--slime-bounce-y, -14px) * 1.05)) scaleX(1) scaleY(1);
+  }
+  80% {
+    transform: translateY(0) scaleX(var(--slime-squash-x, 1.14)) scaleY(var(--slime-squash-y, 0.86));
+  }
+}
+
+@keyframes g2vSlimeSquish {
+  0%, 100% {
+    transform: scaleX(var(--slime-squash-x, 1.14)) scaleY(var(--slime-squash-y, 0.86));
+  }
+  50% {
+    transform: scaleX(var(--slime-stretch-x, 0.9)) scaleY(var(--slime-stretch-y, 1.12));
+  }
+}
+
+@keyframes g2vSlimeFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(var(--slime-bounce-y, -12px)) rotate(1.5deg);
+  }
+}
+
+@keyframes g2vSlimeWiggle {
+  0%, 100% { transform: translateX(0) rotate(0deg) scale(1); }
+  20% { transform: translateX(-5px) rotate(-4deg) scaleX(0.92) scaleY(1.08); }
+  40% { transform: translateX(5px) rotate(4deg) scaleX(1.1) scaleY(0.9); }
+  60% { transform: translateX(-4px) rotate(-3deg) scaleX(0.92) scaleY(1.08); }
+  80% { transform: translateX(4px) rotate(3deg) scale(1); }
+}
+
+@keyframes g2vSlimeWaterMove {
+  0% { transform: translateX(0) translateY(0) rotate(0deg); }
+  20% { transform: translateX(30px) translateY(-10px) rotate(6deg); }
+  40%, 75% { transform: translateX(38px) translateY(-4px) rotate(12deg) scaleX(1.04) scaleY(0.96); }
+  90% { transform: translateX(10px) translateY(-6px) rotate(2deg); }
+  100% { transform: translateX(0) translateY(0) rotate(0deg); }
+}
+
+@keyframes g2vSlimePoke {
+  0% { transform: scale(1, 1); }
+  30% { transform: scale(1.26, 0.74); }
+  60% { transform: scale(0.86, 1.16); }
+  100% { transform: scale(1, 1); }
+}
+
+@keyframes g2vPlantSway {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(-3deg) scale(1.03, 0.97); }
+  75% { transform: rotate(3deg) scale(0.98, 1.03); }
+}
+
+@keyframes g2vShadowPulse {
+  0%, 100% { transform: scaleX(1); opacity: 0.35; }
+  45% { transform: scaleX(0.75); opacity: 0.2; }
+}
+
+@keyframes g2vPxBounce {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-4px); }
+}
+
+.g2v-slime-bounce {
+  animation: g2vSlimeBounce var(--slime-duration, 1.4s) infinite ease-in-out;
+  transform-origin: bottom center;
+}
+.g2v-slime-squish {
+  animation: g2vSlimeSquish var(--slime-duration, 1.4s) infinite ease-in-out;
+  transform-origin: bottom center;
+}
+.g2v-slime-float {
+  animation: g2vSlimeFloat var(--slime-duration, 1.4s) infinite ease-in-out;
+  transform-origin: center center;
+}
+.g2v-slime-wiggle {
+  animation: g2vSlimeWiggle var(--slime-duration, 1.4s) infinite ease-in-out;
+  transform-origin: bottom center;
+}
+.g2v-slime-water {
+  animation: g2vSlimeWaterMove 2.2s infinite ease-in-out;
+  transform-origin: bottom center;
+}
+.g2v-slime-poke {
+  animation: g2vSlimePoke 0.38s ease-out !important;
+  transform-origin: bottom center;
+}
+.g2v-plant-happy {
+  animation: g2vPlantSway 0.6s ease-in-out 2;
+  transform-origin: bottom center;
+}
+.g2v-shadow-anim {
+  animation: g2vShadowPulse var(--slime-duration, 1.4s) infinite ease-in-out;
+}
+.g2v-px-hover-bounce:hover {
+  animation: g2vPxBounce 0.45s steps(3, end) infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .g2v-slime-bounce,
+  .g2v-slime-squish,
+  .g2v-slime-float,
+  .g2v-slime-wiggle,
+  .g2v-slime-water,
+  .g2v-shadow-anim,
+  .g2v-px-hover-bounce:hover {
+    animation: none !important;
+  }
+}
+/* === G2V 5-LEVEL NATURAL TREE EVOLUTION === */
+.g2v-tree-stage {
+  --px: 6px;
+  --accent: #4ade80;
+}
+
+@media (max-width: 640px) {
+  .g2v-tree-stage {
+    --px: 4.5px;
+  }
+}
+
+.g2v-tree-stage .pixel-layer {
+  image-rendering: pixelated;
+}
+
+.stage {
+      position: relative;
+      width: 100%;
+      min-height: 290px;
+      border-radius: 10px;
+      border: 4px solid #334155;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.55), inset 0 0 50px rgba(0,0,0,0.22);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 24px 16px 46px;
+      transition: background 0.8s ease, border-color 0.6s ease;
+    }
+
+    /* Natural sky & meadow progression per level */
+    .stage[data-level="1"] {
+      background: linear-gradient(180deg, #38bdf8 0%, #7dd3fc 55%, #bae6fd 82%, #166534 82%, #14532d 100%);
+      border-color: #4ade80;
+    }
+    .stage[data-level="2"] {
+      background: linear-gradient(180deg, #0ea5e9 0%, #7dd3fc 55%, #fef3c7 82%, #15803d 82%, #14532d 100%);
+      border-color: #22c55e;
+    }
+    .stage[data-level="3"] {
+      background: linear-gradient(180deg, #0284c7 0%, #38bdf8 48%, #fde68a 82%, #166534 82%, #052e16 100%);
+      border-color: #84cc16;
+    }
+    .stage[data-level="4"] {
+      background: linear-gradient(180deg, #fb7185 0%, #fdba74 42%, #fef08a 82%, #15803d 82%, #052e16 100%);
+      border-color: #f472b6;
+    }
+    .stage[data-level="5"] {
+      background: linear-gradient(180deg, #1e3a8a 0%, #f59e0b 52%, #fef08a 82%, #14532d 82%, #052e16 100%);
+      border-color: #facc15;
+      box-shadow: 0 0 36px rgba(250, 204, 21, 0.25), inset 0 0 70px rgba(254, 240, 138, 0.2);
+    }
+
+    /* Sunbeams for Lv 3, 4, 5 */
+    .sunbeams {
+      position: absolute;
+      top: -40px;
+      left: 50%;
+      width: 420px;
+      height: 420px;
+      transform: translateX(-50%);
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(254, 240, 138, 0.14) 0deg 14deg,
+        transparent 14deg 32deg
+      );
+      mask-image: radial-gradient(circle, rgba(0,0,0,0.9) 10%, transparent 70%);
+      -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,0.9) 10%, transparent 70%);
+      pointer-events: none;
+      opacity: 0;
+      z-index: 2;
+      transition: opacity 0.6s ease;
+    }
+    .stage[data-level="3"] .sunbeams { opacity: 0.45; animation: spinSlow 28s linear infinite; }
+    .stage[data-level="4"] .sunbeams { opacity: 0.65; animation: spinSlow 24s linear infinite; }
+    .stage[data-level="5"] .sunbeams { opacity: 0.95; animation: spinSlow 18s linear infinite; }
+
+    /* Animated Sun & Sky Stars */
+    .sun-orb {
+      position: absolute;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #fef08a;
+      box-shadow: 0 0 24px #fde047, 0 0 56px rgba(250, 204, 21, 0.55);
+      top: 64px;
+      right: 14%;
+      z-index: 1;
+      pointer-events: none;
+      transition: all 0.9s ease;
+      animation: sunPulse 4s ease-in-out infinite;
+    }
+    .stage[data-level="1"] .sun-orb { top: 68px; right: 16%; background: #fef9c3; }
+    .stage[data-level="2"] .sun-orb { top: 46px; right: 22%; background: #fef08a; }
+    .stage[data-level="3"] .sun-orb { top: 52px; right: 50%; transform: translateX(50%); background: #fde047; }
+    .stage[data-level="4"] .sun-orb { top: 110px; right: 18%; background: #fdba74; box-shadow: 0 0 32px #fb7185, 0 0 70px rgba(251, 146, 60, 0.6); }
+    .stage[data-level="5"] .sun-orb { top: 130px; right: 50%; transform: translateX(50%); width: 52px; height: 52px; background: #facc15; box-shadow: 0 0 40px #f59e0b, 0 0 90px rgba(250, 204, 21, 0.7); }
+
+    .sky-stars {
+      position: absolute;
+      inset: 0 0 35% 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+    .stage[data-level="4"] .sky-stars { opacity: 0.4; }
+    .stage[data-level="5"] .sky-stars { opacity: 0.9; }
+    .sky-star {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: #ffffff;
+      animation: twinkleStar 2.6s ease-in-out infinite;
+    }
+
+    /* Multi-layered Pixel Clouds */
+    .cloud {
+      position: absolute;
+      top: 54px;
+      width: 48px;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.82);
+      box-shadow: 12px -8px 0 rgba(255, 255, 255, 0.82), -12px 4px 0 rgba(255, 255, 255, 0.65), 24px 2px 0 rgba(255, 255, 255, 0.7);
+      z-index: 2;
+      pointer-events: none;
+      animation: driftCloud 24s linear infinite;
+    }
+    .cloud.c2 {
+      top: 96px;
+      width: 36px;
+      height: 10px;
+      opacity: 0.68;
+      animation-duration: 34s;
+      animation-delay: -12s;
+    }
+    .cloud.c3 {
+      top: 38px;
+      width: 28px;
+      height: 8px;
+      opacity: 0.55;
+      animation-duration: 42s;
+      animation-delay: -26s;
+    }
+    .stage[data-level="4"] .cloud,
+    .stage[data-level="5"] .cloud {
+      background: rgba(254, 215, 170, 0.72);
+      box-shadow: 12px -8px 0 rgba(253, 186, 116, 0.72), -12px 4px 0 rgba(249, 168, 212, 0.55), 24px 2px 0 rgba(254, 215, 170, 0.6);
+    }
+
+    /* Distant Gliding Pixel Birds */
+    .bird {
+      position: absolute;
+      top: 78px;
+      width: 4px;
+      height: 4px;
+      background: transparent;
+      box-shadow: -4px -3px 0 #1e293b, 0 0 0 #1e293b, 4px -3px 0 #1e293b;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0.7;
+      animation: flyBird 19s linear infinite, flapWing 0.6s steps(2) infinite;
+    }
+    .bird.b2 { top: 92px; animation-duration: 23s; animation-delay: -7s; opacity: 0.55; }
+
+    /* Distant Rolling Hills */
+    .hills-back {
+      position: absolute;
+      bottom: 18%;
+      left: -5%;
+      width: 110%;
+      height: 76px;
+      background:
+        radial-gradient(ellipse 28% 75% at 18% 100%, rgba(21, 128, 61, 0.55) 98%, transparent 100%),
+        radial-gradient(ellipse 34% 90% at 55% 100%, rgba(22, 101, 52, 0.6) 98%, transparent 100%),
+        radial-gradient(ellipse 30% 70% at 86% 100%, rgba(21, 128, 61, 0.55) 98%, transparent 100%);
+      z-index: 2;
+      pointer-events: none;
+      animation: hillBreathe 8s ease-in-out infinite;
+    }
+    .stage[data-level="4"] .hills-back,
+    .stage[data-level="5"] .hills-back {
+      filter: hue-rotate(-18deg) brightness(0.82);
+    }
+
+    /* Morning/Evening Mist Shimmer */
+    .mist-band {
+      position: absolute;
+      bottom: 16%;
+      left: -20%;
+      width: 140%;
+      height: 36px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22), rgba(254,240,138,0.2), transparent);
+      filter: blur(8px);
+      z-index: 3;
+      pointer-events: none;
+      animation: mistGlide 11s ease-in-out infinite;
+    }
+
+    /* Swaying Foreground Grass Blades */
+    .grass-strip {
+      position: absolute;
+      bottom: 16%;
+      left: 0;
+      right: 0;
+      height: 18px;
+      z-index: 7;
+      pointer-events: none;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-end;
+    }
+    .grass-tuft {
+      width: 4px;
+      height: 10px;
+      background: #22c55e;
+      box-shadow: -4px 2px 0 #16a34a, 4px 3px 0 #4ade80;
+      transform-origin: bottom center;
+      animation: grassSway 2.6s ease-in-out infinite;
+    }
+
+    .hud-top {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .badge {
+      background: rgba(15, 23, 42, 0.85);
+      border: 2px solid rgba(255,255,255,0.22);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-shadow: 2px 2px 0 #000;
+      backdrop-filter: blur(4px);
+    }
+
+    .tree-viewport {
+      position: relative;
+      width: calc(32 * var(--px));
+      height: calc(32 * var(--px));
+      z-index: 5;
+      image-rendering: pixelated;
+    }
+
+    .tree-anim-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-origin: 50% 90%;
+    }
+
+    .stage[data-level="1"] .tree-anim-wrap { animation: swayGentle 3.2s ease-in-out infinite; }
+    .stage[data-level="2"] .tree-anim-wrap { animation: swayGentle 3.6s ease-in-out infinite; }
+    .stage[data-level="3"] .tree-anim-wrap { animation: swayMajestic 4.0s ease-in-out infinite; }
+    .stage[data-level="4"] .tree-anim-wrap { animation: swayMajestic 4.2s ease-in-out infinite; }
+    .stage[data-level="5"] .tree-anim-wrap { animation: swayGrand 4.5s ease-in-out infinite; }
+
+    .pixel-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: var(--px);
+      height: var(--px);
+      background: transparent;
+    }
+
+    .tree-1-base { box-shadow: calc(9 * var(--px)) calc(16 * var(--px)) 0 #86efac, calc(10 * var(--px)) calc(16 * var(--px)) 0 #86efac, calc(11 * var(--px)) calc(16 * var(--px)) 0 #86efac, calc(12 * var(--px)) calc(16 * var(--px)) 0 #86efac, calc(8 * var(--px)) calc(17 * var(--px)) 0 #86efac, calc(9 * var(--px)) calc(17 * var(--px)) 0 #86efac, calc(10 * var(--px)) calc(17 * var(--px)) 0 #4ade80, calc(11 * var(--px)) calc(17 * var(--px)) 0 #4ade80, calc(12 * var(--px)) calc(17 * var(--px)) 0 #4ade80, calc(13 * var(--px)) calc(17 * var(--px)) 0 #86efac, calc(20 * var(--px)) calc(17 * var(--px)) 0 #86efac, calc(21 * var(--px)) calc(17 * var(--px)) 0 #86efac, calc(22 * var(--px)) calc(17 * var(--px)) 0 #86efac, calc(8 * var(--px)) calc(18 * var(--px)) 0 #86efac, calc(9 * var(--px)) calc(18 * var(--px)) 0 #4ade80, calc(10 * var(--px)) calc(18 * var(--px)) 0 #4ade80, calc(11 * var(--px)) calc(18 * var(--px)) 0 #4ade80, calc(12 * var(--px)) calc(18 * var(--px)) 0 #4ade80, calc(13 * var(--px)) calc(18 * var(--px)) 0 #4ade80, calc(14 * var(--px)) calc(18 * var(--px)) 0 #86efac, calc(19 * var(--px)) calc(18 * var(--px)) 0 #86efac, calc(20 * var(--px)) calc(18 * var(--px)) 0 #4ade80, calc(21 * var(--px)) calc(18 * var(--px)) 0 #4ade80, calc(22 * var(--px)) calc(18 * var(--px)) 0 #4ade80, calc(23 * var(--px)) calc(18 * var(--px)) 0 #86efac, calc(8 * var(--px)) calc(19 * var(--px)) 0 #86efac, calc(9 * var(--px)) calc(19 * var(--px)) 0 #4ade80, calc(10 * var(--px)) calc(19 * var(--px)) 0 #4ade80, calc(11 * var(--px)) calc(19 * var(--px)) 0 #22c55e, calc(12 * var(--px)) calc(19 * var(--px)) 0 #22c55e, calc(13 * var(--px)) calc(19 * var(--px)) 0 #22c55e, calc(14 * var(--px)) calc(19 * var(--px)) 0 #22c55e, calc(18 * var(--px)) calc(19 * var(--px)) 0 #86efac, calc(19 * var(--px)) calc(19 * var(--px)) 0 #4ade80, calc(20 * var(--px)) calc(19 * var(--px)) 0 #4ade80, calc(21 * var(--px)) calc(19 * var(--px)) 0 #4ade80, calc(22 * var(--px)) calc(19 * var(--px)) 0 #4ade80, calc(23 * var(--px)) calc(19 * var(--px)) 0 #4ade80, calc(24 * var(--px)) calc(19 * var(--px)) 0 #86efac, calc(9 * var(--px)) calc(20 * var(--px)) 0 #22c55e, calc(10 * var(--px)) calc(20 * var(--px)) 0 #22c55e, calc(11 * var(--px)) calc(20 * var(--px)) 0 #22c55e, calc(12 * var(--px)) calc(20 * var(--px)) 0 #22c55e, calc(13 * var(--px)) calc(20 * var(--px)) 0 #22c55e, calc(14 * var(--px)) calc(20 * var(--px)) 0 #4ade80, calc(17 * var(--px)) calc(20 * var(--px)) 0 #86efac, calc(18 * var(--px)) calc(20 * var(--px)) 0 #4ade80, calc(19 * var(--px)) calc(20 * var(--px)) 0 #4ade80, calc(20 * var(--px)) calc(20 * var(--px)) 0 #22c55e, calc(21 * var(--px)) calc(20 * var(--px)) 0 #22c55e, calc(22 * var(--px)) calc(20 * var(--px)) 0 #22c55e, calc(23 * var(--px)) calc(20 * var(--px)) 0 #4ade80, calc(10 * var(--px)) calc(21 * var(--px)) 0 #22c55e, calc(11 * var(--px)) calc(21 * var(--px)) 0 #22c55e, calc(12 * var(--px)) calc(21 * var(--px)) 0 #22c55e, calc(13 * var(--px)) calc(21 * var(--px)) 0 #22c55e, calc(14 * var(--px)) calc(21 * var(--px)) 0 #22c55e, calc(15 * var(--px)) calc(21 * var(--px)) 0 #16a34a, calc(17 * var(--px)) calc(21 * var(--px)) 0 #16a34a, calc(18 * var(--px)) calc(21 * var(--px)) 0 #22c55e, calc(19 * var(--px)) calc(21 * var(--px)) 0 #22c55e, calc(20 * var(--px)) calc(21 * var(--px)) 0 #22c55e, calc(21 * var(--px)) calc(21 * var(--px)) 0 #22c55e, calc(14 * var(--px)) calc(22 * var(--px)) 0 #16a34a, calc(15 * var(--px)) calc(22 * var(--px)) 0 #22c55e, calc(16 * var(--px)) calc(22 * var(--px)) 0 #16a34a, calc(17 * var(--px)) calc(22 * var(--px)) 0 #22c55e, calc(15 * var(--px)) calc(23 * var(--px)) 0 #22c55e, calc(16 * var(--px)) calc(23 * var(--px)) 0 #22c55e, calc(15 * var(--px)) calc(24 * var(--px)) 0 #16a34a, calc(16 * var(--px)) calc(24 * var(--px)) 0 #22c55e, calc(14 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(15 * var(--px)) calc(25 * var(--px)) 0 #22c55e, calc(16 * var(--px)) calc(25 * var(--px)) 0 #22c55e, calc(17 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(11 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(12 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(13 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(14 * var(--px)) calc(26 * var(--px)) 0 #22c55e, calc(15 * var(--px)) calc(26 * var(--px)) 0 #22c55e, calc(16 * var(--px)) calc(26 * var(--px)) 0 #22c55e, calc(17 * var(--px)) calc(26 * var(--px)) 0 #22c55e, calc(18 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(19 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(20 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(9 * var(--px)) calc(27 * var(--px)) 0 #16a34a, calc(10 * var(--px)) calc(27 * var(--px)) 0 #16a34a, calc(11 * var(--px)) calc(27 * var(--px)) 0 #22c55e, calc(12 * var(--px)) calc(27 * var(--px)) 0 #22c55e, calc(13 * var(--px)) calc(27 * var(--px)) 0 #22c55e, calc(14 * var(--px)) calc(27 * var(--px)) 0 #22c55e, calc(15 * var(--px)) calc(27 * var(--px)) 0 #22c55e, calc(16 * var(--px)) calc(27 * var(--px)) 0 #22c55e, calc(17 * var(--px)) calc(27 * var(--px)) 0 #22c55e, calc(18 * var(--px)) calc(27 * var(--px)) 0 #22c55e, calc(19 * var(--px)) calc(27 * var(--px)) 0 #22c55e, calc(20 * var(--px)) calc(27 * var(--px)) 0 #22c55e, calc(21 * var(--px)) calc(27 * var(--px)) 0 #16a34a, calc(22 * var(--px)) calc(27 * var(--px)) 0 #16a34a, calc(8 * var(--px)) calc(28 * var(--px)) 0 #5c3c24, calc(9 * var(--px)) calc(28 * var(--px)) 0 #5c3c24, calc(10 * var(--px)) calc(28 * var(--px)) 0 #5c3c24, calc(11 * var(--px)) calc(28 * var(--px)) 0 #5c3c24, calc(12 * var(--px)) calc(28 * var(--px)) 0 #5c3c24, calc(13 * var(--px)) calc(28 * var(--px)) 0 #5c3c24, calc(14 * var(--px)) calc(28 * var(--px)) 0 #5c3c24, calc(15 * var(--px)) calc(28 * var(--px)) 0 #5c3c24, calc(16 * var(--px)) calc(28 * var(--px)) 0 #5c3c24, calc(17 * var(--px)) calc(28 * var(--px)) 0 #5c3c24, calc(18 * var(--px)) calc(28 * var(--px)) 0 #5c3c24, calc(19 * var(--px)) calc(28 * var(--px)) 0 #5c3c24, calc(20 * var(--px)) calc(28 * var(--px)) 0 #5c3c24, calc(21 * var(--px)) calc(28 * var(--px)) 0 #5c3c24, calc(22 * var(--px)) calc(28 * var(--px)) 0 #5c3c24, calc(23 * var(--px)) calc(28 * var(--px)) 0 #5c3c24, calc(7 * var(--px)) calc(29 * var(--px)) 0 #3e2716, calc(8 * var(--px)) calc(29 * var(--px)) 0 #3e2716, calc(9 * var(--px)) calc(29 * var(--px)) 0 #3e2716, calc(10 * var(--px)) calc(29 * var(--px)) 0 #3e2716, calc(11 * var(--px)) calc(29 * var(--px)) 0 #3e2716, calc(12 * var(--px)) calc(29 * var(--px)) 0 #3e2716, calc(13 * var(--px)) calc(29 * var(--px)) 0 #3e2716, calc(14 * var(--px)) calc(29 * var(--px)) 0 #3e2716, calc(15 * var(--px)) calc(29 * var(--px)) 0 #3e2716, calc(16 * var(--px)) calc(29 * var(--px)) 0 #3e2716, calc(17 * var(--px)) calc(29 * var(--px)) 0 #3e2716, calc(18 * var(--px)) calc(29 * var(--px)) 0 #3e2716, calc(19 * var(--px)) calc(29 * var(--px)) 0 #3e2716, calc(20 * var(--px)) calc(29 * var(--px)) 0 #3e2716, calc(21 * var(--px)) calc(29 * var(--px)) 0 #3e2716, calc(22 * var(--px)) calc(29 * var(--px)) 0 #3e2716, calc(23 * var(--px)) calc(29 * var(--px)) 0 #3e2716, calc(24 * var(--px)) calc(29 * var(--px)) 0 #3e2716; }
+    .tree-1-glow { box-shadow: ; animation: dewSparkle 2.2s ease-in-out infinite; }
+
+    .tree-2-base { box-shadow: calc(11 * var(--px)) calc(6 * var(--px)) 0 #bbf7d0, calc(12 * var(--px)) calc(6 * var(--px)) 0 #bbf7d0, calc(13 * var(--px)) calc(6 * var(--px)) 0 #bbf7d0, calc(14 * var(--px)) calc(6 * var(--px)) 0 #bbf7d0, calc(15 * var(--px)) calc(6 * var(--px)) 0 #bbf7d0, calc(16 * var(--px)) calc(6 * var(--px)) 0 #bbf7d0, calc(9 * var(--px)) calc(7 * var(--px)) 0 #bbf7d0, calc(10 * var(--px)) calc(7 * var(--px)) 0 #bbf7d0, calc(11 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(12 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(13 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(14 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(15 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(16 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(17 * var(--px)) calc(7 * var(--px)) 0 #bbf7d0, calc(18 * var(--px)) calc(7 * var(--px)) 0 #bbf7d0, calc(8 * var(--px)) calc(8 * var(--px)) 0 #bbf7d0, calc(9 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(10 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(11 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(12 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(13 * var(--px)) calc(8 * var(--px)) 0 #bbf7d0, calc(14 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(15 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(16 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(17 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(18 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(19 * var(--px)) calc(8 * var(--px)) 0 #bbf7d0, calc(6 * var(--px)) calc(9 * var(--px)) 0 #bbf7d0, calc(7 * var(--px)) calc(9 * var(--px)) 0 #bbf7d0, calc(8 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(9 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(10 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(11 * var(--px)) calc(9 * var(--px)) 0 #22c55e, calc(12 * var(--px)) calc(9 * var(--px)) 0 #22c55e, calc(13 * var(--px)) calc(9 * var(--px)) 0 #22c55e, calc(14 * var(--px)) calc(9 * var(--px)) 0 #22c55e, calc(15 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(16 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(17 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(18 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(19 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(20 * var(--px)) calc(9 * var(--px)) 0 #bbf7d0, calc(21 * var(--px)) calc(9 * var(--px)) 0 #bbf7d0, calc(5 * var(--px)) calc(10 * var(--px)) 0 #bbf7d0, calc(6 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(7 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(8 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(9 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(10 * var(--px)) calc(10 * var(--px)) 0 #22c55e, calc(11 * var(--px)) calc(10 * var(--px)) 0 #22c55e, calc(12 * var(--px)) calc(10 * var(--px)) 0 #22c55e, calc(13 * var(--px)) calc(10 * var(--px)) 0 #22c55e, calc(14 * var(--px)) calc(10 * var(--px)) 0 #22c55e, calc(15 * var(--px)) calc(10 * var(--px)) 0 #22c55e, calc(16 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(17 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(18 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(19 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(20 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(21 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(22 * var(--px)) calc(10 * var(--px)) 0 #bbf7d0, calc(5 * var(--px)) calc(11 * var(--px)) 0 #22c55e, calc(6 * var(--px)) calc(11 * var(--px)) 0 #4ade80, calc(7 * var(--px)) calc(11 * var(--px)) 0 #4ade80, calc(8 * var(--px)) calc(11 * var(--px)) 0 #4ade80, calc(9 * var(--px)) calc(11 * var(--px)) 0 #22c55e, calc(10 * var(--px)) calc(11 * var(--px)) 0 #22c55e, calc(11 * var(--px)) calc(11 * var(--px)) 0 #4ade80, calc(12 * var(--px)) calc(11 * var(--px)) 0 #4ade80, calc(13 * var(--px)) calc(11 * var(--px)) 0 #4ade80, calc(14 * var(--px)) calc(11 * var(--px)) 0 #4ade80, calc(15 * var(--px)) calc(11 * var(--px)) 0 #22c55e, calc(16 * var(--px)) calc(11 * var(--px)) 0 #22c55e, calc(17 * var(--px)) calc(11 * var(--px)) 0 #4ade80, calc(18 * var(--px)) calc(11 * var(--px)) 0 #4ade80, calc(19 * var(--px)) calc(11 * var(--px)) 0 #4ade80, calc(20 * var(--px)) calc(11 * var(--px)) 0 #4ade80, calc(21 * var(--px)) calc(11 * var(--px)) 0 #4ade80, calc(22 * var(--px)) calc(11 * var(--px)) 0 #22c55e, calc(5 * var(--px)) calc(12 * var(--px)) 0 #22c55e, calc(6 * var(--px)) calc(12 * var(--px)) 0 #4ade80, calc(7 * var(--px)) calc(12 * var(--px)) 0 #4ade80, calc(8 * var(--px)) calc(12 * var(--px)) 0 #4ade80, calc(9 * var(--px)) calc(12 * var(--px)) 0 #4ade80, calc(10 * var(--px)) calc(12 * var(--px)) 0 #4ade80, calc(11 * var(--px)) calc(12 * var(--px)) 0 #15803d, calc(12 * var(--px)) calc(12 * var(--px)) 0 #15803d, calc(13 * var(--px)) calc(12 * var(--px)) 0 #15803d, calc(14 * var(--px)) calc(12 * var(--px)) 0 #15803d, calc(15 * var(--px)) calc(12 * var(--px)) 0 #4ade80, calc(16 * var(--px)) calc(12 * var(--px)) 0 #4ade80, calc(17 * var(--px)) calc(12 * var(--px)) 0 #4ade80, calc(18 * var(--px)) calc(12 * var(--px)) 0 #4ade80, calc(19 * var(--px)) calc(12 * var(--px)) 0 #4ade80, calc(20 * var(--px)) calc(12 * var(--px)) 0 #4ade80, calc(21 * var(--px)) calc(12 * var(--px)) 0 #4ade80, calc(22 * var(--px)) calc(12 * var(--px)) 0 #22c55e, calc(6 * var(--px)) calc(13 * var(--px)) 0 #22c55e, calc(7 * var(--px)) calc(13 * var(--px)) 0 #22c55e, calc(8 * var(--px)) calc(13 * var(--px)) 0 #22c55e, calc(9 * var(--px)) calc(13 * var(--px)) 0 #15803d, calc(10 * var(--px)) calc(13 * var(--px)) 0 #15803d, calc(13 * var(--px)) calc(13 * var(--px)) 0 #784828, calc(14 * var(--px)) calc(13 * var(--px)) 0 #4a2b16, calc(15 * var(--px)) calc(13 * var(--px)) 0 #15803d, calc(16 * var(--px)) calc(13 * var(--px)) 0 #15803d, calc(17 * var(--px)) calc(13 * var(--px)) 0 #22c55e, calc(18 * var(--px)) calc(13 * var(--px)) 0 #22c55e, calc(19 * var(--px)) calc(13 * var(--px)) 0 #22c55e, calc(20 * var(--px)) calc(13 * var(--px)) 0 #22c55e, calc(21 * var(--px)) calc(13 * var(--px)) 0 #15803d, calc(7 * var(--px)) calc(14 * var(--px)) 0 #15803d, calc(8 * var(--px)) calc(14 * var(--px)) 0 #15803d, calc(12 * var(--px)) calc(14 * var(--px)) 0 #784828, calc(13 * var(--px)) calc(14 * var(--px)) 0 #4a2b16, calc(14 * var(--px)) calc(14 * var(--px)) 0 #9a6036, calc(17 * var(--px)) calc(14 * var(--px)) 0 #15803d, calc(18 * var(--px)) calc(14 * var(--px)) 0 #15803d, calc(19 * var(--px)) calc(14 * var(--px)) 0 #15803d, calc(13 * var(--px)) calc(15 * var(--px)) 0 #784828, calc(14 * var(--px)) calc(15 * var(--px)) 0 #4a2b16, calc(15 * var(--px)) calc(15 * var(--px)) 0 #9a6036, calc(17 * var(--px)) calc(15 * var(--px)) 0 #784828, calc(18 * var(--px)) calc(15 * var(--px)) 0 #4a2b16, calc(19 * var(--px)) calc(15 * var(--px)) 0 #9a6036, calc(13 * var(--px)) calc(16 * var(--px)) 0 #784828, calc(14 * var(--px)) calc(16 * var(--px)) 0 #4a2b16, calc(15 * var(--px)) calc(16 * var(--px)) 0 #9a6036, calc(16 * var(--px)) calc(16 * var(--px)) 0 #784828, calc(17 * var(--px)) calc(16 * var(--px)) 0 #4a2b16, calc(18 * var(--px)) calc(16 * var(--px)) 0 #9a6036, calc(14 * var(--px)) calc(17 * var(--px)) 0 #784828, calc(15 * var(--px)) calc(17 * var(--px)) 0 #4a2b16, calc(16 * var(--px)) calc(17 * var(--px)) 0 #9a6036, calc(14 * var(--px)) calc(18 * var(--px)) 0 #784828, calc(15 * var(--px)) calc(18 * var(--px)) 0 #4a2b16, calc(16 * var(--px)) calc(18 * var(--px)) 0 #9a6036, calc(14 * var(--px)) calc(19 * var(--px)) 0 #784828, calc(15 * var(--px)) calc(19 * var(--px)) 0 #4a2b16, calc(16 * var(--px)) calc(19 * var(--px)) 0 #9a6036, calc(14 * var(--px)) calc(20 * var(--px)) 0 #784828, calc(15 * var(--px)) calc(20 * var(--px)) 0 #4a2b16, calc(16 * var(--px)) calc(20 * var(--px)) 0 #9a6036, calc(13 * var(--px)) calc(21 * var(--px)) 0 #784828, calc(14 * var(--px)) calc(21 * var(--px)) 0 #784828, calc(15 * var(--px)) calc(21 * var(--px)) 0 #4a2b16, calc(16 * var(--px)) calc(21 * var(--px)) 0 #9a6036, calc(17 * var(--px)) calc(21 * var(--px)) 0 #9a6036, calc(13 * var(--px)) calc(22 * var(--px)) 0 #784828, calc(14 * var(--px)) calc(22 * var(--px)) 0 #784828, calc(15 * var(--px)) calc(22 * var(--px)) 0 #4a2b16, calc(16 * var(--px)) calc(22 * var(--px)) 0 #9a6036, calc(17 * var(--px)) calc(22 * var(--px)) 0 #9a6036, calc(12 * var(--px)) calc(23 * var(--px)) 0 #784828, calc(13 * var(--px)) calc(23 * var(--px)) 0 #784828, calc(14 * var(--px)) calc(23 * var(--px)) 0 #784828, calc(15 * var(--px)) calc(23 * var(--px)) 0 #4a2b16, calc(16 * var(--px)) calc(23 * var(--px)) 0 #9a6036, calc(17 * var(--px)) calc(23 * var(--px)) 0 #9a6036, calc(18 * var(--px)) calc(23 * var(--px)) 0 #9a6036, calc(9 * var(--px)) calc(24 * var(--px)) 0 #15803d, calc(10 * var(--px)) calc(24 * var(--px)) 0 #15803d, calc(11 * var(--px)) calc(24 * var(--px)) 0 #784828, calc(12 * var(--px)) calc(24 * var(--px)) 0 #784828, calc(13 * var(--px)) calc(24 * var(--px)) 0 #784828, calc(14 * var(--px)) calc(24 * var(--px)) 0 #784828, calc(15 * var(--px)) calc(24 * var(--px)) 0 #4a2b16, calc(16 * var(--px)) calc(24 * var(--px)) 0 #9a6036, calc(17 * var(--px)) calc(24 * var(--px)) 0 #9a6036, calc(18 * var(--px)) calc(24 * var(--px)) 0 #9a6036, calc(19 * var(--px)) calc(24 * var(--px)) 0 #9a6036, calc(20 * var(--px)) calc(24 * var(--px)) 0 #15803d, calc(21 * var(--px)) calc(24 * var(--px)) 0 #15803d, calc(7 * var(--px)) calc(25 * var(--px)) 0 #15803d, calc(8 * var(--px)) calc(25 * var(--px)) 0 #15803d, calc(9 * var(--px)) calc(25 * var(--px)) 0 #22c55e, calc(10 * var(--px)) calc(25 * var(--px)) 0 #22c55e, calc(11 * var(--px)) calc(25 * var(--px)) 0 #22c55e, calc(12 * var(--px)) calc(25 * var(--px)) 0 #22c55e, calc(13 * var(--px)) calc(25 * var(--px)) 0 #22c55e, calc(14 * var(--px)) calc(25 * var(--px)) 0 #22c55e, calc(15 * var(--px)) calc(25 * var(--px)) 0 #22c55e, calc(16 * var(--px)) calc(25 * var(--px)) 0 #22c55e, calc(17 * var(--px)) calc(25 * var(--px)) 0 #22c55e, calc(18 * var(--px)) calc(25 * var(--px)) 0 #22c55e, calc(19 * var(--px)) calc(25 * var(--px)) 0 #22c55e, calc(20 * var(--px)) calc(25 * var(--px)) 0 #22c55e, calc(21 * var(--px)) calc(25 * var(--px)) 0 #22c55e, calc(22 * var(--px)) calc(25 * var(--px)) 0 #22c55e, calc(23 * var(--px)) calc(25 * var(--px)) 0 #15803d, calc(24 * var(--px)) calc(25 * var(--px)) 0 #15803d, calc(6 * var(--px)) calc(26 * var(--px)) 0 #15803d, calc(7 * var(--px)) calc(26 * var(--px)) 0 #22c55e, calc(8 * var(--px)) calc(26 * var(--px)) 0 #22c55e, calc(10 * var(--px)) calc(26 * var(--px)) 0 #22c55e, calc(11 * var(--px)) calc(26 * var(--px)) 0 #22c55e, calc(12 * var(--px)) calc(26 * var(--px)) 0 #22c55e, calc(13 * var(--px)) calc(26 * var(--px)) 0 #22c55e, calc(14 * var(--px)) calc(26 * var(--px)) 0 #22c55e, calc(15 * var(--px)) calc(26 * var(--px)) 0 #22c55e, calc(16 * var(--px)) calc(26 * var(--px)) 0 #22c55e, calc(17 * var(--px)) calc(26 * var(--px)) 0 #22c55e, calc(19 * var(--px)) calc(26 * var(--px)) 0 #22c55e, calc(20 * var(--px)) calc(26 * var(--px)) 0 #22c55e, calc(21 * var(--px)) calc(26 * var(--px)) 0 #22c55e, calc(22 * var(--px)) calc(26 * var(--px)) 0 #22c55e, calc(23 * var(--px)) calc(26 * var(--px)) 0 #22c55e, calc(24 * var(--px)) calc(26 * var(--px)) 0 #22c55e, calc(25 * var(--px)) calc(26 * var(--px)) 0 #15803d, calc(6 * var(--px)) calc(27 * var(--px)) 0 #784828, calc(7 * var(--px)) calc(27 * var(--px)) 0 #784828, calc(8 * var(--px)) calc(27 * var(--px)) 0 #784828, calc(9 * var(--px)) calc(27 * var(--px)) 0 #784828, calc(10 * var(--px)) calc(27 * var(--px)) 0 #784828, calc(11 * var(--px)) calc(27 * var(--px)) 0 #784828, calc(12 * var(--px)) calc(27 * var(--px)) 0 #784828, calc(13 * var(--px)) calc(27 * var(--px)) 0 #784828, calc(14 * var(--px)) calc(27 * var(--px)) 0 #784828, calc(15 * var(--px)) calc(27 * var(--px)) 0 #784828, calc(16 * var(--px)) calc(27 * var(--px)) 0 #784828, calc(17 * var(--px)) calc(27 * var(--px)) 0 #784828, calc(18 * var(--px)) calc(27 * var(--px)) 0 #784828, calc(19 * var(--px)) calc(27 * var(--px)) 0 #784828, calc(20 * var(--px)) calc(27 * var(--px)) 0 #784828, calc(21 * var(--px)) calc(27 * var(--px)) 0 #784828, calc(22 * var(--px)) calc(27 * var(--px)) 0 #784828, calc(23 * var(--px)) calc(27 * var(--px)) 0 #784828, calc(24 * var(--px)) calc(27 * var(--px)) 0 #784828, calc(25 * var(--px)) calc(27 * var(--px)) 0 #784828, calc(5 * var(--px)) calc(28 * var(--px)) 0 #4a2b16, calc(6 * var(--px)) calc(28 * var(--px)) 0 #4a2b16, calc(7 * var(--px)) calc(28 * var(--px)) 0 #4a2b16, calc(8 * var(--px)) calc(28 * var(--px)) 0 #4a2b16, calc(9 * var(--px)) calc(28 * var(--px)) 0 #4a2b16, calc(10 * var(--px)) calc(28 * var(--px)) 0 #4a2b16, calc(11 * var(--px)) calc(28 * var(--px)) 0 #4a2b16, calc(12 * var(--px)) calc(28 * var(--px)) 0 #4a2b16, calc(13 * var(--px)) calc(28 * var(--px)) 0 #4a2b16, calc(14 * var(--px)) calc(28 * var(--px)) 0 #4a2b16, calc(15 * var(--px)) calc(28 * var(--px)) 0 #4a2b16, calc(16 * var(--px)) calc(28 * var(--px)) 0 #4a2b16, calc(17 * var(--px)) calc(28 * var(--px)) 0 #4a2b16, calc(18 * var(--px)) calc(28 * var(--px)) 0 #4a2b16, calc(19 * var(--px)) calc(28 * var(--px)) 0 #4a2b16, calc(20 * var(--px)) calc(28 * var(--px)) 0 #4a2b16, calc(21 * var(--px)) calc(28 * var(--px)) 0 #4a2b16, calc(22 * var(--px)) calc(28 * var(--px)) 0 #4a2b16, calc(23 * var(--px)) calc(28 * var(--px)) 0 #4a2b16, calc(24 * var(--px)) calc(28 * var(--px)) 0 #4a2b16, calc(25 * var(--px)) calc(28 * var(--px)) 0 #4a2b16, calc(26 * var(--px)) calc(28 * var(--px)) 0 #4a2b16; }
+    .tree-2-glow { box-shadow: calc(9 * var(--px)) calc(26 * var(--px)) 0 #fde047, calc(18 * var(--px)) calc(26 * var(--px)) 0 #ffffff; animation: dewSparkle 2.4s ease-in-out infinite; }
+
+    .tree-3-base { box-shadow: calc(10 * var(--px)) calc(2 * var(--px)) 0 #bbf7d0, calc(11 * var(--px)) calc(2 * var(--px)) 0 #bbf7d0, calc(12 * var(--px)) calc(2 * var(--px)) 0 #bbf7d0, calc(13 * var(--px)) calc(2 * var(--px)) 0 #bbf7d0, calc(14 * var(--px)) calc(2 * var(--px)) 0 #bbf7d0, calc(15 * var(--px)) calc(2 * var(--px)) 0 #bbf7d0, calc(16 * var(--px)) calc(2 * var(--px)) 0 #bbf7d0, calc(17 * var(--px)) calc(2 * var(--px)) 0 #bbf7d0, calc(18 * var(--px)) calc(2 * var(--px)) 0 #bbf7d0, calc(19 * var(--px)) calc(2 * var(--px)) 0 #bbf7d0, calc(8 * var(--px)) calc(3 * var(--px)) 0 #bbf7d0, calc(9 * var(--px)) calc(3 * var(--px)) 0 #bbf7d0, calc(10 * var(--px)) calc(3 * var(--px)) 0 #4ade80, calc(11 * var(--px)) calc(3 * var(--px)) 0 #4ade80, calc(12 * var(--px)) calc(3 * var(--px)) 0 #4ade80, calc(13 * var(--px)) calc(3 * var(--px)) 0 #4ade80, calc(14 * var(--px)) calc(3 * var(--px)) 0 #4ade80, calc(15 * var(--px)) calc(3 * var(--px)) 0 #4ade80, calc(16 * var(--px)) calc(3 * var(--px)) 0 #4ade80, calc(17 * var(--px)) calc(3 * var(--px)) 0 #4ade80, calc(18 * var(--px)) calc(3 * var(--px)) 0 #4ade80, calc(19 * var(--px)) calc(3 * var(--px)) 0 #4ade80, calc(20 * var(--px)) calc(3 * var(--px)) 0 #bbf7d0, calc(21 * var(--px)) calc(3 * var(--px)) 0 #bbf7d0, calc(6 * var(--px)) calc(4 * var(--px)) 0 #bbf7d0, calc(7 * var(--px)) calc(4 * var(--px)) 0 #bbf7d0, calc(8 * var(--px)) calc(4 * var(--px)) 0 #4ade80, calc(9 * var(--px)) calc(4 * var(--px)) 0 #4ade80, calc(10 * var(--px)) calc(4 * var(--px)) 0 #4ade80, calc(11 * var(--px)) calc(4 * var(--px)) 0 #bbf7d0, calc(12 * var(--px)) calc(4 * var(--px)) 0 #4ade80, calc(13 * var(--px)) calc(4 * var(--px)) 0 #4ade80, calc(14 * var(--px)) calc(4 * var(--px)) 0 #4ade80, calc(15 * var(--px)) calc(4 * var(--px)) 0 #4ade80, calc(16 * var(--px)) calc(4 * var(--px)) 0 #4ade80, calc(17 * var(--px)) calc(4 * var(--px)) 0 #4ade80, calc(18 * var(--px)) calc(4 * var(--px)) 0 #bbf7d0, calc(19 * var(--px)) calc(4 * var(--px)) 0 #4ade80, calc(20 * var(--px)) calc(4 * var(--px)) 0 #4ade80, calc(21 * var(--px)) calc(4 * var(--px)) 0 #4ade80, calc(22 * var(--px)) calc(4 * var(--px)) 0 #bbf7d0, calc(23 * var(--px)) calc(4 * var(--px)) 0 #bbf7d0, calc(5 * var(--px)) calc(5 * var(--px)) 0 #bbf7d0, calc(6 * var(--px)) calc(5 * var(--px)) 0 #4ade80, calc(7 * var(--px)) calc(5 * var(--px)) 0 #4ade80, calc(8 * var(--px)) calc(5 * var(--px)) 0 #4ade80, calc(9 * var(--px)) calc(5 * var(--px)) 0 #4ade80, calc(10 * var(--px)) calc(5 * var(--px)) 0 #4ade80, calc(13 * var(--px)) calc(5 * var(--px)) 0 #4ade80, calc(14 * var(--px)) calc(5 * var(--px)) 0 #4ade80, calc(15 * var(--px)) calc(5 * var(--px)) 0 #4ade80, calc(16 * var(--px)) calc(5 * var(--px)) 0 #4ade80, calc(17 * var(--px)) calc(5 * var(--px)) 0 #4ade80, calc(18 * var(--px)) calc(5 * var(--px)) 0 #4ade80, calc(19 * var(--px)) calc(5 * var(--px)) 0 #4ade80, calc(20 * var(--px)) calc(5 * var(--px)) 0 #4ade80, calc(21 * var(--px)) calc(5 * var(--px)) 0 #4ade80, calc(22 * var(--px)) calc(5 * var(--px)) 0 #4ade80, calc(23 * var(--px)) calc(5 * var(--px)) 0 #4ade80, calc(24 * var(--px)) calc(5 * var(--px)) 0 #bbf7d0, calc(4 * var(--px)) calc(6 * var(--px)) 0 #bbf7d0, calc(5 * var(--px)) calc(6 * var(--px)) 0 #4ade80, calc(6 * var(--px)) calc(6 * var(--px)) 0 #4ade80, calc(7 * var(--px)) calc(6 * var(--px)) 0 #4ade80, calc(8 * var(--px)) calc(6 * var(--px)) 0 #4ade80, calc(9 * var(--px)) calc(6 * var(--px)) 0 #4ade80, calc(10 * var(--px)) calc(6 * var(--px)) 0 #4ade80, calc(13 * var(--px)) calc(6 * var(--px)) 0 #4ade80, calc(14 * var(--px)) calc(6 * var(--px)) 0 #4ade80, calc(15 * var(--px)) calc(6 * var(--px)) 0 #4ade80, calc(16 * var(--px)) calc(6 * var(--px)) 0 #bbf7d0, calc(17 * var(--px)) calc(6 * var(--px)) 0 #4ade80, calc(18 * var(--px)) calc(6 * var(--px)) 0 #4ade80, calc(19 * var(--px)) calc(6 * var(--px)) 0 #4ade80, calc(20 * var(--px)) calc(6 * var(--px)) 0 #4ade80, calc(21 * var(--px)) calc(6 * var(--px)) 0 #4ade80, calc(22 * var(--px)) calc(6 * var(--px)) 0 #bbf7d0, calc(23 * var(--px)) calc(6 * var(--px)) 0 #bbf7d0, calc(24 * var(--px)) calc(6 * var(--px)) 0 #bbf7d0, calc(3 * var(--px)) calc(7 * var(--px)) 0 #bbf7d0, calc(4 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(5 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(6 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(7 * var(--px)) calc(7 * var(--px)) 0 #16a34a, calc(8 * var(--px)) calc(7 * var(--px)) 0 #16a34a, calc(9 * var(--px)) calc(7 * var(--px)) 0 #16a34a, calc(10 * var(--px)) calc(7 * var(--px)) 0 #16a34a, calc(11 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(12 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(13 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(14 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(15 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(16 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(17 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(18 * var(--px)) calc(7 * var(--px)) 0 #16a34a, calc(19 * var(--px)) calc(7 * var(--px)) 0 #16a34a, calc(20 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(21 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(22 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(23 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(24 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(25 * var(--px)) calc(7 * var(--px)) 0 #bbf7d0, calc(2 * var(--px)) calc(8 * var(--px)) 0 #bbf7d0, calc(3 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(4 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(5 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(6 * var(--px)) calc(8 * var(--px)) 0 #16a34a, calc(7 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(8 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(9 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(10 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(11 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(16 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(17 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(18 * var(--px)) calc(8 * var(--px)) 0 #16a34a, calc(19 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(20 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(21 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(22 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(23 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(24 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(25 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(26 * var(--px)) calc(8 * var(--px)) 0 #16a34a, calc(2 * var(--px)) calc(9 * var(--px)) 0 #16a34a, calc(3 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(4 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(5 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(6 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(7 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(8 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(9 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(10 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(11 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(12 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(13 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(16 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(17 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(18 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(19 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(20 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(21 * var(--px)) calc(9 * var(--px)) 0 #16a34a, calc(22 * var(--px)) calc(9 * var(--px)) 0 #16a34a, calc(23 * var(--px)) calc(9 * var(--px)) 0 #16a34a, calc(24 * var(--px)) calc(9 * var(--px)) 0 #16a34a, calc(25 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(26 * var(--px)) calc(9 * var(--px)) 0 #16a34a, calc(2 * var(--px)) calc(10 * var(--px)) 0 #16a34a, calc(3 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(4 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(5 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(6 * var(--px)) calc(10 * var(--px)) 0 #16a34a, calc(7 * var(--px)) calc(10 * var(--px)) 0 #16a34a, calc(8 * var(--px)) calc(10 * var(--px)) 0 #16a34a, calc(9 * var(--px)) calc(10 * var(--px)) 0 #16a34a, calc(10 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(11 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(12 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(13 * var(--px)) calc(10 * var(--px)) 0 #16a34a, calc(14 * var(--px)) calc(10 * var(--px)) 0 #16a34a, calc(15 * var(--px)) calc(10 * var(--px)) 0 #16a34a, calc(16 * var(--px)) calc(10 * var(--px)) 0 #16a34a, calc(17 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(18 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(19 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(20 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(21 * var(--px)) calc(10 * var(--px)) 0 #16a34a, calc(22 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(23 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(24 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(25 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(26 * var(--px)) calc(10 * var(--px)) 0 #16a34a, calc(3 * var(--px)) calc(11 * var(--px)) 0 #16a34a, calc(4 * var(--px)) calc(11 * var(--px)) 0 #16a34a, calc(5 * var(--px)) calc(11 * var(--px)) 0 #16a34a, calc(6 * var(--px)) calc(11 * var(--px)) 0 #14532d, calc(7 * var(--px)) calc(11 * var(--px)) 0 #14532d, calc(8 * var(--px)) calc(11 * var(--px)) 0 #14532d, calc(9 * var(--px)) calc(11 * var(--px)) 0 #14532d, calc(10 * var(--px)) calc(11 * var(--px)) 0 #14532d, calc(11 * var(--px)) calc(11 * var(--px)) 0 #4ade80, calc(12 * var(--px)) calc(11 * var(--px)) 0 #4ade80, calc(13 * var(--px)) calc(11 * var(--px)) 0 #14532d, calc(14 * var(--px)) calc(11 * var(--px)) 0 #14532d, calc(15 * var(--px)) calc(11 * var(--px)) 0 #14532d, calc(16 * var(--px)) calc(11 * var(--px)) 0 #14532d, calc(17 * var(--px)) calc(11 * var(--px)) 0 #4ade80, calc(18 * var(--px)) calc(11 * var(--px)) 0 #4ade80, calc(19 * var(--px)) calc(11 * var(--px)) 0 #4ade80, calc(20 * var(--px)) calc(11 * var(--px)) 0 #4ade80, calc(21 * var(--px)) calc(11 * var(--px)) 0 #14532d, calc(22 * var(--px)) calc(11 * var(--px)) 0 #14532d, calc(23 * var(--px)) calc(11 * var(--px)) 0 #14532d, calc(24 * var(--px)) calc(11 * var(--px)) 0 #14532d, calc(25 * var(--px)) calc(11 * var(--px)) 0 #16a34a, calc(4 * var(--px)) calc(12 * var(--px)) 0 #14532d, calc(5 * var(--px)) calc(12 * var(--px)) 0 #14532d, calc(6 * var(--px)) calc(12 * var(--px)) 0 #166534, calc(7 * var(--px)) calc(12 * var(--px)) 0 #166534, calc(8 * var(--px)) calc(12 * var(--px)) 0 #166534, calc(9 * var(--px)) calc(12 * var(--px)) 0 #166534, calc(10 * var(--px)) calc(12 * var(--px)) 0 #166534, calc(13 * var(--px)) calc(12 * var(--px)) 0 #6b3e20, calc(14 * var(--px)) calc(12 * var(--px)) 0 #3f2210, calc(15 * var(--px)) calc(12 * var(--px)) 0 #8c552e, calc(17 * var(--px)) calc(12 * var(--px)) 0 #166534, calc(18 * var(--px)) calc(12 * var(--px)) 0 #166534, calc(19 * var(--px)) calc(12 * var(--px)) 0 #166534, calc(20 * var(--px)) calc(12 * var(--px)) 0 #166534, calc(21 * var(--px)) calc(12 * var(--px)) 0 #166534, calc(22 * var(--px)) calc(12 * var(--px)) 0 #14532d, calc(23 * var(--px)) calc(12 * var(--px)) 0 #14532d, calc(24 * var(--px)) calc(12 * var(--px)) 0 #14532d, calc(7 * var(--px)) calc(13 * var(--px)) 0 #14532d, calc(8 * var(--px)) calc(13 * var(--px)) 0 #14532d, calc(9 * var(--px)) calc(13 * var(--px)) 0 #14532d, calc(12 * var(--px)) calc(13 * var(--px)) 0 #6b3e20, calc(13 * var(--px)) calc(13 * var(--px)) 0 #3f2210, calc(14 * var(--px)) calc(13 * var(--px)) 0 #8c552e, calc(18 * var(--px)) calc(13 * var(--px)) 0 #6b3e20, calc(19 * var(--px)) calc(13 * var(--px)) 0 #3f2210, calc(20 * var(--px)) calc(13 * var(--px)) 0 #8c552e, calc(12 * var(--px)) calc(14 * var(--px)) 0 #6b3e20, calc(13 * var(--px)) calc(14 * var(--px)) 0 #3f2210, calc(14 * var(--px)) calc(14 * var(--px)) 0 #8c552e, calc(17 * var(--px)) calc(14 * var(--px)) 0 #6b3e20, calc(18 * var(--px)) calc(14 * var(--px)) 0 #3f2210, calc(19 * var(--px)) calc(14 * var(--px)) 0 #8c552e, calc(13 * var(--px)) calc(15 * var(--px)) 0 #6b3e20, calc(14 * var(--px)) calc(15 * var(--px)) 0 #6b3e20, calc(15 * var(--px)) calc(15 * var(--px)) 0 #3f2210, calc(16 * var(--px)) calc(15 * var(--px)) 0 #8c552e, calc(17 * var(--px)) calc(15 * var(--px)) 0 #6b3e20, calc(18 * var(--px)) calc(15 * var(--px)) 0 #3f2210, calc(19 * var(--px)) calc(15 * var(--px)) 0 #8c552e, calc(14 * var(--px)) calc(16 * var(--px)) 0 #6b3e20, calc(15 * var(--px)) calc(16 * var(--px)) 0 #6b3e20, calc(16 * var(--px)) calc(16 * var(--px)) 0 #3f2210, calc(17 * var(--px)) calc(16 * var(--px)) 0 #8c552e, calc(18 * var(--px)) calc(16 * var(--px)) 0 #8c552e, calc(19 * var(--px)) calc(16 * var(--px)) 0 #8c552e, calc(14 * var(--px)) calc(17 * var(--px)) 0 #6b3e20, calc(15 * var(--px)) calc(17 * var(--px)) 0 #6b3e20, calc(16 * var(--px)) calc(17 * var(--px)) 0 #3f2210, calc(17 * var(--px)) calc(17 * var(--px)) 0 #8c552e, calc(18 * var(--px)) calc(17 * var(--px)) 0 #8c552e, calc(19 * var(--px)) calc(17 * var(--px)) 0 #8c552e, calc(14 * var(--px)) calc(18 * var(--px)) 0 #6b3e20, calc(15 * var(--px)) calc(18 * var(--px)) 0 #6b3e20, calc(16 * var(--px)) calc(18 * var(--px)) 0 #3f2210, calc(17 * var(--px)) calc(18 * var(--px)) 0 #8c552e, calc(18 * var(--px)) calc(18 * var(--px)) 0 #8c552e, calc(19 * var(--px)) calc(18 * var(--px)) 0 #8c552e, calc(13 * var(--px)) calc(19 * var(--px)) 0 #6b3e20, calc(14 * var(--px)) calc(19 * var(--px)) 0 #6b3e20, calc(15 * var(--px)) calc(19 * var(--px)) 0 #6b3e20, calc(16 * var(--px)) calc(19 * var(--px)) 0 #3f2210, calc(17 * var(--px)) calc(19 * var(--px)) 0 #8c552e, calc(18 * var(--px)) calc(19 * var(--px)) 0 #8c552e, calc(19 * var(--px)) calc(19 * var(--px)) 0 #8c552e, calc(13 * var(--px)) calc(20 * var(--px)) 0 #6b3e20, calc(14 * var(--px)) calc(20 * var(--px)) 0 #6b3e20, calc(15 * var(--px)) calc(20 * var(--px)) 0 #6b3e20, calc(16 * var(--px)) calc(20 * var(--px)) 0 #3f2210, calc(17 * var(--px)) calc(20 * var(--px)) 0 #8c552e, calc(18 * var(--px)) calc(20 * var(--px)) 0 #8c552e, calc(19 * var(--px)) calc(20 * var(--px)) 0 #8c552e, calc(20 * var(--px)) calc(20 * var(--px)) 0 #8c552e, calc(12 * var(--px)) calc(21 * var(--px)) 0 #6b3e20, calc(13 * var(--px)) calc(21 * var(--px)) 0 #6b3e20, calc(14 * var(--px)) calc(21 * var(--px)) 0 #6b3e20, calc(15 * var(--px)) calc(21 * var(--px)) 0 #6b3e20, calc(16 * var(--px)) calc(21 * var(--px)) 0 #3f2210, calc(17 * var(--px)) calc(21 * var(--px)) 0 #8c552e, calc(18 * var(--px)) calc(21 * var(--px)) 0 #8c552e, calc(19 * var(--px)) calc(21 * var(--px)) 0 #8c552e, calc(20 * var(--px)) calc(21 * var(--px)) 0 #8c552e, calc(11 * var(--px)) calc(22 * var(--px)) 0 #6b3e20, calc(12 * var(--px)) calc(22 * var(--px)) 0 #6b3e20, calc(13 * var(--px)) calc(22 * var(--px)) 0 #6b3e20, calc(14 * var(--px)) calc(22 * var(--px)) 0 #6b3e20, calc(15 * var(--px)) calc(22 * var(--px)) 0 #3f2210, calc(16 * var(--px)) calc(22 * var(--px)) 0 #3f2210, calc(17 * var(--px)) calc(22 * var(--px)) 0 #8c552e, calc(18 * var(--px)) calc(22 * var(--px)) 0 #8c552e, calc(19 * var(--px)) calc(22 * var(--px)) 0 #8c552e, calc(20 * var(--px)) calc(22 * var(--px)) 0 #8c552e, calc(21 * var(--px)) calc(22 * var(--px)) 0 #8c552e, calc(8 * var(--px)) calc(23 * var(--px)) 0 #14532d, calc(9 * var(--px)) calc(23 * var(--px)) 0 #14532d, calc(10 * var(--px)) calc(23 * var(--px)) 0 #6b3e20, calc(11 * var(--px)) calc(23 * var(--px)) 0 #6b3e20, calc(12 * var(--px)) calc(23 * var(--px)) 0 #6b3e20, calc(13 * var(--px)) calc(23 * var(--px)) 0 #6b3e20, calc(14 * var(--px)) calc(23 * var(--px)) 0 #3f2210, calc(15 * var(--px)) calc(23 * var(--px)) 0 #3f2210, calc(16 * var(--px)) calc(23 * var(--px)) 0 #3f2210, calc(17 * var(--px)) calc(23 * var(--px)) 0 #8c552e, calc(18 * var(--px)) calc(23 * var(--px)) 0 #8c552e, calc(19 * var(--px)) calc(23 * var(--px)) 0 #8c552e, calc(20 * var(--px)) calc(23 * var(--px)) 0 #8c552e, calc(21 * var(--px)) calc(23 * var(--px)) 0 #8c552e, calc(22 * var(--px)) calc(23 * var(--px)) 0 #8c552e, calc(23 * var(--px)) calc(23 * var(--px)) 0 #14532d, calc(24 * var(--px)) calc(23 * var(--px)) 0 #14532d, calc(6 * var(--px)) calc(24 * var(--px)) 0 #14532d, calc(7 * var(--px)) calc(24 * var(--px)) 0 #14532d, calc(8 * var(--px)) calc(24 * var(--px)) 0 #16a34a, calc(9 * var(--px)) calc(24 * var(--px)) 0 #16a34a, calc(10 * var(--px)) calc(24 * var(--px)) 0 #6b3e20, calc(11 * var(--px)) calc(24 * var(--px)) 0 #6b3e20, calc(14 * var(--px)) calc(24 * var(--px)) 0 #6b3e20, calc(15 * var(--px)) calc(24 * var(--px)) 0 #3f2210, calc(16 * var(--px)) calc(24 * var(--px)) 0 #3f2210, calc(17 * var(--px)) calc(24 * var(--px)) 0 #8c552e, calc(18 * var(--px)) calc(24 * var(--px)) 0 #8c552e, calc(21 * var(--px)) calc(24 * var(--px)) 0 #8c552e, calc(22 * var(--px)) calc(24 * var(--px)) 0 #8c552e, calc(23 * var(--px)) calc(24 * var(--px)) 0 #16a34a, calc(24 * var(--px)) calc(24 * var(--px)) 0 #16a34a, calc(25 * var(--px)) calc(24 * var(--px)) 0 #14532d, calc(26 * var(--px)) calc(24 * var(--px)) 0 #14532d, calc(5 * var(--px)) calc(25 * var(--px)) 0 #14532d, calc(6 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(7 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(8 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(9 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(10 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(11 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(12 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(13 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(14 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(15 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(16 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(17 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(18 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(19 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(20 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(21 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(22 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(23 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(24 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(25 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(26 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(27 * var(--px)) calc(25 * var(--px)) 0 #14532d, calc(4 * var(--px)) calc(26 * var(--px)) 0 #14532d, calc(5 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(6 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(8 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(9 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(10 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(11 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(12 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(13 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(14 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(15 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(16 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(17 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(18 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(19 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(20 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(21 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(22 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(23 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(25 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(26 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(27 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(28 * var(--px)) calc(26 * var(--px)) 0 #14532d, calc(4 * var(--px)) calc(27 * var(--px)) 0 #6b3e20, calc(5 * var(--px)) calc(27 * var(--px)) 0 #6b3e20, calc(6 * var(--px)) calc(27 * var(--px)) 0 #6b3e20, calc(7 * var(--px)) calc(27 * var(--px)) 0 #6b3e20, calc(8 * var(--px)) calc(27 * var(--px)) 0 #6b3e20, calc(9 * var(--px)) calc(27 * var(--px)) 0 #6b3e20, calc(10 * var(--px)) calc(27 * var(--px)) 0 #6b3e20, calc(11 * var(--px)) calc(27 * var(--px)) 0 #6b3e20, calc(12 * var(--px)) calc(27 * var(--px)) 0 #6b3e20, calc(13 * var(--px)) calc(27 * var(--px)) 0 #6b3e20, calc(14 * var(--px)) calc(27 * var(--px)) 0 #6b3e20, calc(15 * var(--px)) calc(27 * var(--px)) 0 #6b3e20, calc(16 * var(--px)) calc(27 * var(--px)) 0 #6b3e20, calc(17 * var(--px)) calc(27 * var(--px)) 0 #6b3e20, calc(18 * var(--px)) calc(27 * var(--px)) 0 #6b3e20, calc(19 * var(--px)) calc(27 * var(--px)) 0 #6b3e20, calc(20 * var(--px)) calc(27 * var(--px)) 0 #6b3e20, calc(21 * var(--px)) calc(27 * var(--px)) 0 #6b3e20, calc(22 * var(--px)) calc(27 * var(--px)) 0 #6b3e20, calc(23 * var(--px)) calc(27 * var(--px)) 0 #6b3e20, calc(24 * var(--px)) calc(27 * var(--px)) 0 #6b3e20, calc(25 * var(--px)) calc(27 * var(--px)) 0 #6b3e20, calc(26 * var(--px)) calc(27 * var(--px)) 0 #6b3e20, calc(27 * var(--px)) calc(27 * var(--px)) 0 #6b3e20, calc(28 * var(--px)) calc(27 * var(--px)) 0 #6b3e20, calc(29 * var(--px)) calc(27 * var(--px)) 0 #6b3e20, calc(3 * var(--px)) calc(28 * var(--px)) 0 #3f2210, calc(4 * var(--px)) calc(28 * var(--px)) 0 #3f2210, calc(5 * var(--px)) calc(28 * var(--px)) 0 #3f2210, calc(6 * var(--px)) calc(28 * var(--px)) 0 #3f2210, calc(7 * var(--px)) calc(28 * var(--px)) 0 #3f2210, calc(8 * var(--px)) calc(28 * var(--px)) 0 #3f2210, calc(9 * var(--px)) calc(28 * var(--px)) 0 #3f2210, calc(10 * var(--px)) calc(28 * var(--px)) 0 #3f2210, calc(11 * var(--px)) calc(28 * var(--px)) 0 #3f2210, calc(12 * var(--px)) calc(28 * var(--px)) 0 #3f2210, calc(13 * var(--px)) calc(28 * var(--px)) 0 #3f2210, calc(14 * var(--px)) calc(28 * var(--px)) 0 #3f2210, calc(15 * var(--px)) calc(28 * var(--px)) 0 #3f2210, calc(16 * var(--px)) calc(28 * var(--px)) 0 #3f2210, calc(17 * var(--px)) calc(28 * var(--px)) 0 #3f2210, calc(18 * var(--px)) calc(28 * var(--px)) 0 #3f2210, calc(19 * var(--px)) calc(28 * var(--px)) 0 #3f2210, calc(20 * var(--px)) calc(28 * var(--px)) 0 #3f2210, calc(21 * var(--px)) calc(28 * var(--px)) 0 #3f2210, calc(22 * var(--px)) calc(28 * var(--px)) 0 #3f2210, calc(23 * var(--px)) calc(28 * var(--px)) 0 #3f2210, calc(24 * var(--px)) calc(28 * var(--px)) 0 #3f2210, calc(25 * var(--px)) calc(28 * var(--px)) 0 #3f2210, calc(26 * var(--px)) calc(28 * var(--px)) 0 #3f2210, calc(27 * var(--px)) calc(28 * var(--px)) 0 #3f2210, calc(28 * var(--px)) calc(28 * var(--px)) 0 #3f2210, calc(29 * var(--px)) calc(28 * var(--px)) 0 #3f2210, calc(30 * var(--px)) calc(28 * var(--px)) 0 #3f2210; }
+    .tree-3-glow { box-shadow: calc(11 * var(--px)) calc(5 * var(--px)) 0 #ef4444, calc(12 * var(--px)) calc(5 * var(--px)) 0 #fca5a5, calc(11 * var(--px)) calc(6 * var(--px)) 0 #ef4444, calc(12 * var(--px)) calc(6 * var(--px)) 0 #ef4444, calc(14 * var(--px)) calc(8 * var(--px)) 0 #ef4444, calc(15 * var(--px)) calc(8 * var(--px)) 0 #fca5a5, calc(14 * var(--px)) calc(9 * var(--px)) 0 #ef4444, calc(15 * var(--px)) calc(9 * var(--px)) 0 #ef4444, calc(7 * var(--px)) calc(26 * var(--px)) 0 #ffffff, calc(24 * var(--px)) calc(26 * var(--px)) 0 #ffffff; animation: fruitShine 2.2s ease-in-out infinite; }
+
+    .tree-4-base { box-shadow: calc(9 * var(--px)) calc(1 * var(--px)) 0 #bbf7d0, calc(10 * var(--px)) calc(1 * var(--px)) 0 #bbf7d0, calc(11 * var(--px)) calc(1 * var(--px)) 0 #bbf7d0, calc(12 * var(--px)) calc(1 * var(--px)) 0 #bbf7d0, calc(13 * var(--px)) calc(1 * var(--px)) 0 #bbf7d0, calc(14 * var(--px)) calc(1 * var(--px)) 0 #bbf7d0, calc(15 * var(--px)) calc(1 * var(--px)) 0 #bbf7d0, calc(16 * var(--px)) calc(1 * var(--px)) 0 #bbf7d0, calc(17 * var(--px)) calc(1 * var(--px)) 0 #bbf7d0, calc(18 * var(--px)) calc(1 * var(--px)) 0 #bbf7d0, calc(19 * var(--px)) calc(1 * var(--px)) 0 #bbf7d0, calc(20 * var(--px)) calc(1 * var(--px)) 0 #bbf7d0, calc(7 * var(--px)) calc(2 * var(--px)) 0 #bbf7d0, calc(8 * var(--px)) calc(2 * var(--px)) 0 #bbf7d0, calc(9 * var(--px)) calc(2 * var(--px)) 0 #4ade80, calc(10 * var(--px)) calc(2 * var(--px)) 0 #4ade80, calc(11 * var(--px)) calc(2 * var(--px)) 0 #4ade80, calc(12 * var(--px)) calc(2 * var(--px)) 0 #4ade80, calc(13 * var(--px)) calc(2 * var(--px)) 0 #4ade80, calc(16 * var(--px)) calc(2 * var(--px)) 0 #4ade80, calc(17 * var(--px)) calc(2 * var(--px)) 0 #4ade80, calc(18 * var(--px)) calc(2 * var(--px)) 0 #4ade80, calc(19 * var(--px)) calc(2 * var(--px)) 0 #4ade80, calc(20 * var(--px)) calc(2 * var(--px)) 0 #4ade80, calc(21 * var(--px)) calc(2 * var(--px)) 0 #bbf7d0, calc(22 * var(--px)) calc(2 * var(--px)) 0 #bbf7d0, calc(5 * var(--px)) calc(3 * var(--px)) 0 #bbf7d0, calc(6 * var(--px)) calc(3 * var(--px)) 0 #bbf7d0, calc(7 * var(--px)) calc(3 * var(--px)) 0 #4ade80, calc(8 * var(--px)) calc(3 * var(--px)) 0 #4ade80, calc(9 * var(--px)) calc(3 * var(--px)) 0 #4ade80, calc(10 * var(--px)) calc(3 * var(--px)) 0 #bbf7d0, calc(11 * var(--px)) calc(3 * var(--px)) 0 #4ade80, calc(12 * var(--px)) calc(3 * var(--px)) 0 #4ade80, calc(17 * var(--px)) calc(3 * var(--px)) 0 #4ade80, calc(18 * var(--px)) calc(3 * var(--px)) 0 #4ade80, calc(19 * var(--px)) calc(3 * var(--px)) 0 #bbf7d0, calc(20 * var(--px)) calc(3 * var(--px)) 0 #4ade80, calc(21 * var(--px)) calc(3 * var(--px)) 0 #4ade80, calc(22 * var(--px)) calc(3 * var(--px)) 0 #4ade80, calc(23 * var(--px)) calc(3 * var(--px)) 0 #bbf7d0, calc(24 * var(--px)) calc(3 * var(--px)) 0 #bbf7d0, calc(4 * var(--px)) calc(4 * var(--px)) 0 #bbf7d0, calc(5 * var(--px)) calc(4 * var(--px)) 0 #4ade80, calc(6 * var(--px)) calc(4 * var(--px)) 0 #4ade80, calc(7 * var(--px)) calc(4 * var(--px)) 0 #4ade80, calc(8 * var(--px)) calc(4 * var(--px)) 0 #4ade80, calc(9 * var(--px)) calc(4 * var(--px)) 0 #4ade80, calc(10 * var(--px)) calc(4 * var(--px)) 0 #4ade80, calc(11 * var(--px)) calc(4 * var(--px)) 0 #4ade80, calc(12 * var(--px)) calc(4 * var(--px)) 0 #4ade80, calc(17 * var(--px)) calc(4 * var(--px)) 0 #4ade80, calc(18 * var(--px)) calc(4 * var(--px)) 0 #4ade80, calc(19 * var(--px)) calc(4 * var(--px)) 0 #4ade80, calc(20 * var(--px)) calc(4 * var(--px)) 0 #4ade80, calc(21 * var(--px)) calc(4 * var(--px)) 0 #4ade80, calc(22 * var(--px)) calc(4 * var(--px)) 0 #4ade80, calc(23 * var(--px)) calc(4 * var(--px)) 0 #4ade80, calc(24 * var(--px)) calc(4 * var(--px)) 0 #4ade80, calc(25 * var(--px)) calc(4 * var(--px)) 0 #bbf7d0, calc(3 * var(--px)) calc(5 * var(--px)) 0 #bbf7d0, calc(4 * var(--px)) calc(5 * var(--px)) 0 #4ade80, calc(5 * var(--px)) calc(5 * var(--px)) 0 #4ade80, calc(6 * var(--px)) calc(5 * var(--px)) 0 #4ade80, calc(11 * var(--px)) calc(5 * var(--px)) 0 #4ade80, calc(12 * var(--px)) calc(5 * var(--px)) 0 #4ade80, calc(13 * var(--px)) calc(5 * var(--px)) 0 #4ade80, calc(14 * var(--px)) calc(5 * var(--px)) 0 #4ade80, calc(15 * var(--px)) calc(5 * var(--px)) 0 #4ade80, calc(16 * var(--px)) calc(5 * var(--px)) 0 #4ade80, calc(17 * var(--px)) calc(5 * var(--px)) 0 #4ade80, calc(18 * var(--px)) calc(5 * var(--px)) 0 #4ade80, calc(23 * var(--px)) calc(5 * var(--px)) 0 #4ade80, calc(24 * var(--px)) calc(5 * var(--px)) 0 #4ade80, calc(25 * var(--px)) calc(5 * var(--px)) 0 #4ade80, calc(26 * var(--px)) calc(5 * var(--px)) 0 #bbf7d0, calc(2 * var(--px)) calc(6 * var(--px)) 0 #bbf7d0, calc(3 * var(--px)) calc(6 * var(--px)) 0 #4ade80, calc(4 * var(--px)) calc(6 * var(--px)) 0 #4ade80, calc(5 * var(--px)) calc(6 * var(--px)) 0 #4ade80, calc(6 * var(--px)) calc(6 * var(--px)) 0 #4ade80, calc(11 * var(--px)) calc(6 * var(--px)) 0 #4ade80, calc(12 * var(--px)) calc(6 * var(--px)) 0 #4ade80, calc(13 * var(--px)) calc(6 * var(--px)) 0 #bbf7d0, calc(14 * var(--px)) calc(6 * var(--px)) 0 #4ade80, calc(15 * var(--px)) calc(6 * var(--px)) 0 #4ade80, calc(16 * var(--px)) calc(6 * var(--px)) 0 #4ade80, calc(17 * var(--px)) calc(6 * var(--px)) 0 #4ade80, calc(18 * var(--px)) calc(6 * var(--px)) 0 #4ade80, calc(23 * var(--px)) calc(6 * var(--px)) 0 #4ade80, calc(24 * var(--px)) calc(6 * var(--px)) 0 #4ade80, calc(25 * var(--px)) calc(6 * var(--px)) 0 #4ade80, calc(26 * var(--px)) calc(6 * var(--px)) 0 #4ade80, calc(27 * var(--px)) calc(6 * var(--px)) 0 #16a34a, calc(2 * var(--px)) calc(7 * var(--px)) 0 #16a34a, calc(3 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(4 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(5 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(6 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(7 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(8 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(9 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(10 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(11 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(12 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(13 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(14 * var(--px)) calc(7 * var(--px)) 0 #16a34a, calc(15 * var(--px)) calc(7 * var(--px)) 0 #16a34a, calc(16 * var(--px)) calc(7 * var(--px)) 0 #16a34a, calc(17 * var(--px)) calc(7 * var(--px)) 0 #16a34a, calc(18 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(19 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(20 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(21 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(22 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(23 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(24 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(25 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(26 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(27 * var(--px)) calc(7 * var(--px)) 0 #16a34a, calc(1 * var(--px)) calc(8 * var(--px)) 0 #bbf7d0, calc(2 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(3 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(4 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(5 * var(--px)) calc(8 * var(--px)) 0 #16a34a, calc(6 * var(--px)) calc(8 * var(--px)) 0 #16a34a, calc(7 * var(--px)) calc(8 * var(--px)) 0 #16a34a, calc(8 * var(--px)) calc(8 * var(--px)) 0 #16a34a, calc(9 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(10 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(21 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(22 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(23 * var(--px)) calc(8 * var(--px)) 0 #16a34a, calc(24 * var(--px)) calc(8 * var(--px)) 0 #16a34a, calc(25 * var(--px)) calc(8 * var(--px)) 0 #16a34a, calc(26 * var(--px)) calc(8 * var(--px)) 0 #16a34a, calc(27 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(28 * var(--px)) calc(8 * var(--px)) 0 #16a34a, calc(1 * var(--px)) calc(9 * var(--px)) 0 #16a34a, calc(2 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(3 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(4 * var(--px)) calc(9 * var(--px)) 0 #16a34a, calc(5 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(6 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(7 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(8 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(9 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(10 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(15 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(16 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(21 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(22 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(23 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(24 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(25 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(26 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(27 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(28 * var(--px)) calc(9 * var(--px)) 0 #16a34a, calc(1 * var(--px)) calc(10 * var(--px)) 0 #16a34a, calc(2 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(3 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(4 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(5 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(6 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(7 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(8 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(9 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(10 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(11 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(12 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(13 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(14 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(15 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(16 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(17 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(18 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(19 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(20 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(21 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(22 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(23 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(24 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(25 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(26 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(27 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(28 * var(--px)) calc(10 * var(--px)) 0 #16a34a, calc(2 * var(--px)) calc(11 * var(--px)) 0 #16a34a, calc(3 * var(--px)) calc(11 * var(--px)) 0 #4ade80, calc(4 * var(--px)) calc(11 * var(--px)) 0 #4ade80, calc(5 * var(--px)) calc(11 * var(--px)) 0 #4ade80, calc(6 * var(--px)) calc(11 * var(--px)) 0 #14532d, calc(7 * var(--px)) calc(11 * var(--px)) 0 #14532d, calc(8 * var(--px)) calc(11 * var(--px)) 0 #14532d, calc(9 * var(--px)) calc(11 * var(--px)) 0 #14532d, calc(10 * var(--px)) calc(11 * var(--px)) 0 #4ade80, calc(11 * var(--px)) calc(11 * var(--px)) 0 #4ade80, calc(12 * var(--px)) calc(11 * var(--px)) 0 #4ade80, calc(13 * var(--px)) calc(11 * var(--px)) 0 #4ade80, calc(18 * var(--px)) calc(11 * var(--px)) 0 #4ade80, calc(19 * var(--px)) calc(11 * var(--px)) 0 #4ade80, calc(20 * var(--px)) calc(11 * var(--px)) 0 #4ade80, calc(21 * var(--px)) calc(11 * var(--px)) 0 #4ade80, calc(22 * var(--px)) calc(11 * var(--px)) 0 #14532d, calc(23 * var(--px)) calc(11 * var(--px)) 0 #14532d, calc(24 * var(--px)) calc(11 * var(--px)) 0 #14532d, calc(25 * var(--px)) calc(11 * var(--px)) 0 #14532d, calc(26 * var(--px)) calc(11 * var(--px)) 0 #14532d, calc(27 * var(--px)) calc(11 * var(--px)) 0 #16a34a, calc(28 * var(--px)) calc(11 * var(--px)) 0 #16a34a, calc(2 * var(--px)) calc(12 * var(--px)) 0 #14532d, calc(3 * var(--px)) calc(12 * var(--px)) 0 #14532d, calc(4 * var(--px)) calc(12 * var(--px)) 0 #166534, calc(5 * var(--px)) calc(12 * var(--px)) 0 #166534, calc(6 * var(--px)) calc(12 * var(--px)) 0 #166534, calc(7 * var(--px)) calc(12 * var(--px)) 0 #166534, calc(8 * var(--px)) calc(12 * var(--px)) 0 #166534, calc(9 * var(--px)) calc(12 * var(--px)) 0 #166534, calc(10 * var(--px)) calc(12 * var(--px)) 0 #166534, calc(11 * var(--px)) calc(12 * var(--px)) 0 #166534, calc(12 * var(--px)) calc(12 * var(--px)) 0 #166534, calc(13 * var(--px)) calc(12 * var(--px)) 0 #166534, calc(18 * var(--px)) calc(12 * var(--px)) 0 #166534, calc(19 * var(--px)) calc(12 * var(--px)) 0 #166534, calc(20 * var(--px)) calc(12 * var(--px)) 0 #166534, calc(21 * var(--px)) calc(12 * var(--px)) 0 #166534, calc(22 * var(--px)) calc(12 * var(--px)) 0 #166534, calc(23 * var(--px)) calc(12 * var(--px)) 0 #166534, calc(24 * var(--px)) calc(12 * var(--px)) 0 #166534, calc(25 * var(--px)) calc(12 * var(--px)) 0 #166534, calc(26 * var(--px)) calc(12 * var(--px)) 0 #166534, calc(27 * var(--px)) calc(12 * var(--px)) 0 #14532d, calc(28 * var(--px)) calc(12 * var(--px)) 0 #14532d, calc(4 * var(--px)) calc(13 * var(--px)) 0 #14532d, calc(5 * var(--px)) calc(13 * var(--px)) 0 #14532d, calc(6 * var(--px)) calc(13 * var(--px)) 0 #14532d, calc(7 * var(--px)) calc(13 * var(--px)) 0 #14532d, calc(8 * var(--px)) calc(13 * var(--px)) 0 #166534, calc(9 * var(--px)) calc(13 * var(--px)) 0 #166534, calc(10 * var(--px)) calc(13 * var(--px)) 0 #166534, calc(13 * var(--px)) calc(13 * var(--px)) 0 #5c3419, calc(14 * var(--px)) calc(13 * var(--px)) 0 #3b1f0e, calc(15 * var(--px)) calc(13 * var(--px)) 0 #854d27, calc(17 * var(--px)) calc(13 * var(--px)) 0 #5c3419, calc(18 * var(--px)) calc(13 * var(--px)) 0 #3b1f0e, calc(19 * var(--px)) calc(13 * var(--px)) 0 #854d27, calc(22 * var(--px)) calc(13 * var(--px)) 0 #166534, calc(23 * var(--px)) calc(13 * var(--px)) 0 #14532d, calc(24 * var(--px)) calc(13 * var(--px)) 0 #14532d, calc(25 * var(--px)) calc(13 * var(--px)) 0 #14532d, calc(26 * var(--px)) calc(13 * var(--px)) 0 #14532d, calc(8 * var(--px)) calc(14 * var(--px)) 0 #14532d, calc(9 * var(--px)) calc(14 * var(--px)) 0 #14532d, calc(12 * var(--px)) calc(14 * var(--px)) 0 #5c3419, calc(13 * var(--px)) calc(14 * var(--px)) 0 #3b1f0e, calc(14 * var(--px)) calc(14 * var(--px)) 0 #854d27, calc(18 * var(--px)) calc(14 * var(--px)) 0 #5c3419, calc(19 * var(--px)) calc(14 * var(--px)) 0 #3b1f0e, calc(20 * var(--px)) calc(14 * var(--px)) 0 #854d27, calc(13 * var(--px)) calc(15 * var(--px)) 0 #5c3419, calc(14 * var(--px)) calc(15 * var(--px)) 0 #5c3419, calc(15 * var(--px)) calc(15 * var(--px)) 0 #3b1f0e, calc(16 * var(--px)) calc(15 * var(--px)) 0 #854d27, calc(17 * var(--px)) calc(15 * var(--px)) 0 #5c3419, calc(18 * var(--px)) calc(15 * var(--px)) 0 #3b1f0e, calc(19 * var(--px)) calc(15 * var(--px)) 0 #854d27, calc(14 * var(--px)) calc(16 * var(--px)) 0 #5c3419, calc(15 * var(--px)) calc(16 * var(--px)) 0 #5c3419, calc(16 * var(--px)) calc(16 * var(--px)) 0 #3b1f0e, calc(17 * var(--px)) calc(16 * var(--px)) 0 #854d27, calc(18 * var(--px)) calc(16 * var(--px)) 0 #854d27, calc(19 * var(--px)) calc(16 * var(--px)) 0 #854d27, calc(14 * var(--px)) calc(17 * var(--px)) 0 #5c3419, calc(15 * var(--px)) calc(17 * var(--px)) 0 #5c3419, calc(16 * var(--px)) calc(17 * var(--px)) 0 #3b1f0e, calc(17 * var(--px)) calc(17 * var(--px)) 0 #854d27, calc(18 * var(--px)) calc(17 * var(--px)) 0 #854d27, calc(19 * var(--px)) calc(17 * var(--px)) 0 #854d27, calc(13 * var(--px)) calc(18 * var(--px)) 0 #5c3419, calc(14 * var(--px)) calc(18 * var(--px)) 0 #5c3419, calc(15 * var(--px)) calc(18 * var(--px)) 0 #5c3419, calc(16 * var(--px)) calc(18 * var(--px)) 0 #3b1f0e, calc(17 * var(--px)) calc(18 * var(--px)) 0 #854d27, calc(18 * var(--px)) calc(18 * var(--px)) 0 #854d27, calc(19 * var(--px)) calc(18 * var(--px)) 0 #854d27, calc(13 * var(--px)) calc(19 * var(--px)) 0 #5c3419, calc(14 * var(--px)) calc(19 * var(--px)) 0 #5c3419, calc(15 * var(--px)) calc(19 * var(--px)) 0 #5c3419, calc(16 * var(--px)) calc(19 * var(--px)) 0 #3b1f0e, calc(17 * var(--px)) calc(19 * var(--px)) 0 #854d27, calc(18 * var(--px)) calc(19 * var(--px)) 0 #854d27, calc(19 * var(--px)) calc(19 * var(--px)) 0 #854d27, calc(20 * var(--px)) calc(19 * var(--px)) 0 #854d27, calc(12 * var(--px)) calc(20 * var(--px)) 0 #5c3419, calc(13 * var(--px)) calc(20 * var(--px)) 0 #5c3419, calc(14 * var(--px)) calc(20 * var(--px)) 0 #5c3419, calc(15 * var(--px)) calc(20 * var(--px)) 0 #5c3419, calc(16 * var(--px)) calc(20 * var(--px)) 0 #3b1f0e, calc(17 * var(--px)) calc(20 * var(--px)) 0 #854d27, calc(18 * var(--px)) calc(20 * var(--px)) 0 #854d27, calc(19 * var(--px)) calc(20 * var(--px)) 0 #854d27, calc(20 * var(--px)) calc(20 * var(--px)) 0 #854d27, calc(11 * var(--px)) calc(21 * var(--px)) 0 #5c3419, calc(12 * var(--px)) calc(21 * var(--px)) 0 #5c3419, calc(13 * var(--px)) calc(21 * var(--px)) 0 #5c3419, calc(14 * var(--px)) calc(21 * var(--px)) 0 #5c3419, calc(15 * var(--px)) calc(21 * var(--px)) 0 #3b1f0e, calc(16 * var(--px)) calc(21 * var(--px)) 0 #3b1f0e, calc(17 * var(--px)) calc(21 * var(--px)) 0 #854d27, calc(18 * var(--px)) calc(21 * var(--px)) 0 #854d27, calc(19 * var(--px)) calc(21 * var(--px)) 0 #854d27, calc(20 * var(--px)) calc(21 * var(--px)) 0 #854d27, calc(21 * var(--px)) calc(21 * var(--px)) 0 #854d27, calc(9 * var(--px)) calc(22 * var(--px)) 0 #14532d, calc(10 * var(--px)) calc(22 * var(--px)) 0 #14532d, calc(11 * var(--px)) calc(22 * var(--px)) 0 #5c3419, calc(12 * var(--px)) calc(22 * var(--px)) 0 #5c3419, calc(13 * var(--px)) calc(22 * var(--px)) 0 #5c3419, calc(14 * var(--px)) calc(22 * var(--px)) 0 #5c3419, calc(15 * var(--px)) calc(22 * var(--px)) 0 #3b1f0e, calc(16 * var(--px)) calc(22 * var(--px)) 0 #3b1f0e, calc(17 * var(--px)) calc(22 * var(--px)) 0 #854d27, calc(18 * var(--px)) calc(22 * var(--px)) 0 #854d27, calc(19 * var(--px)) calc(22 * var(--px)) 0 #854d27, calc(20 * var(--px)) calc(22 * var(--px)) 0 #854d27, calc(21 * var(--px)) calc(22 * var(--px)) 0 #854d27, calc(22 * var(--px)) calc(22 * var(--px)) 0 #854d27, calc(23 * var(--px)) calc(22 * var(--px)) 0 #14532d, calc(24 * var(--px)) calc(22 * var(--px)) 0 #14532d, calc(7 * var(--px)) calc(23 * var(--px)) 0 #14532d, calc(8 * var(--px)) calc(23 * var(--px)) 0 #14532d, calc(9 * var(--px)) calc(23 * var(--px)) 0 #16a34a, calc(10 * var(--px)) calc(23 * var(--px)) 0 #16a34a, calc(11 * var(--px)) calc(23 * var(--px)) 0 #5c3419, calc(12 * var(--px)) calc(23 * var(--px)) 0 #5c3419, calc(13 * var(--px)) calc(23 * var(--px)) 0 #5c3419, calc(15 * var(--px)) calc(23 * var(--px)) 0 #5c3419, calc(16 * var(--px)) calc(23 * var(--px)) 0 #3b1f0e, calc(17 * var(--px)) calc(23 * var(--px)) 0 #854d27, calc(18 * var(--px)) calc(23 * var(--px)) 0 #854d27, calc(21 * var(--px)) calc(23 * var(--px)) 0 #854d27, calc(22 * var(--px)) calc(23 * var(--px)) 0 #854d27, calc(23 * var(--px)) calc(23 * var(--px)) 0 #16a34a, calc(24 * var(--px)) calc(23 * var(--px)) 0 #16a34a, calc(25 * var(--px)) calc(23 * var(--px)) 0 #14532d, calc(26 * var(--px)) calc(23 * var(--px)) 0 #14532d, calc(5 * var(--px)) calc(24 * var(--px)) 0 #14532d, calc(6 * var(--px)) calc(24 * var(--px)) 0 #14532d, calc(7 * var(--px)) calc(24 * var(--px)) 0 #16a34a, calc(8 * var(--px)) calc(24 * var(--px)) 0 #16a34a, calc(9 * var(--px)) calc(24 * var(--px)) 0 #16a34a, calc(10 * var(--px)) calc(24 * var(--px)) 0 #16a34a, calc(12 * var(--px)) calc(24 * var(--px)) 0 #16a34a, calc(13 * var(--px)) calc(24 * var(--px)) 0 #16a34a, calc(14 * var(--px)) calc(24 * var(--px)) 0 #16a34a, calc(15 * var(--px)) calc(24 * var(--px)) 0 #16a34a, calc(16 * var(--px)) calc(24 * var(--px)) 0 #16a34a, calc(17 * var(--px)) calc(24 * var(--px)) 0 #16a34a, calc(18 * var(--px)) calc(24 * var(--px)) 0 #16a34a, calc(19 * var(--px)) calc(24 * var(--px)) 0 #16a34a, calc(20 * var(--px)) calc(24 * var(--px)) 0 #16a34a, calc(21 * var(--px)) calc(24 * var(--px)) 0 #16a34a, calc(23 * var(--px)) calc(24 * var(--px)) 0 #16a34a, calc(24 * var(--px)) calc(24 * var(--px)) 0 #16a34a, calc(25 * var(--px)) calc(24 * var(--px)) 0 #16a34a, calc(26 * var(--px)) calc(24 * var(--px)) 0 #16a34a, calc(27 * var(--px)) calc(24 * var(--px)) 0 #14532d, calc(28 * var(--px)) calc(24 * var(--px)) 0 #14532d, calc(4 * var(--px)) calc(25 * var(--px)) 0 #14532d, calc(5 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(6 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(7 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(8 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(9 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(10 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(11 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(12 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(13 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(14 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(15 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(16 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(17 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(18 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(19 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(20 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(21 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(22 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(23 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(24 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(25 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(26 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(27 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(28 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(29 * var(--px)) calc(25 * var(--px)) 0 #14532d, calc(3 * var(--px)) calc(26 * var(--px)) 0 #14532d, calc(4 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(5 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(7 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(8 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(9 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(10 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(12 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(13 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(14 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(15 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(16 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(17 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(18 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(19 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(20 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(21 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(23 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(24 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(25 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(26 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(28 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(29 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(30 * var(--px)) calc(26 * var(--px)) 0 #14532d, calc(3 * var(--px)) calc(27 * var(--px)) 0 #5c3419, calc(4 * var(--px)) calc(27 * var(--px)) 0 #5c3419, calc(5 * var(--px)) calc(27 * var(--px)) 0 #5c3419, calc(6 * var(--px)) calc(27 * var(--px)) 0 #5c3419, calc(7 * var(--px)) calc(27 * var(--px)) 0 #5c3419, calc(8 * var(--px)) calc(27 * var(--px)) 0 #5c3419, calc(9 * var(--px)) calc(27 * var(--px)) 0 #5c3419, calc(10 * var(--px)) calc(27 * var(--px)) 0 #5c3419, calc(11 * var(--px)) calc(27 * var(--px)) 0 #5c3419, calc(12 * var(--px)) calc(27 * var(--px)) 0 #5c3419, calc(13 * var(--px)) calc(27 * var(--px)) 0 #5c3419, calc(14 * var(--px)) calc(27 * var(--px)) 0 #5c3419, calc(15 * var(--px)) calc(27 * var(--px)) 0 #5c3419, calc(16 * var(--px)) calc(27 * var(--px)) 0 #5c3419, calc(17 * var(--px)) calc(27 * var(--px)) 0 #5c3419, calc(18 * var(--px)) calc(27 * var(--px)) 0 #5c3419, calc(19 * var(--px)) calc(27 * var(--px)) 0 #5c3419, calc(20 * var(--px)) calc(27 * var(--px)) 0 #5c3419, calc(21 * var(--px)) calc(27 * var(--px)) 0 #5c3419, calc(22 * var(--px)) calc(27 * var(--px)) 0 #5c3419, calc(23 * var(--px)) calc(27 * var(--px)) 0 #5c3419, calc(24 * var(--px)) calc(27 * var(--px)) 0 #5c3419, calc(25 * var(--px)) calc(27 * var(--px)) 0 #5c3419, calc(26 * var(--px)) calc(27 * var(--px)) 0 #5c3419, calc(27 * var(--px)) calc(27 * var(--px)) 0 #5c3419, calc(28 * var(--px)) calc(27 * var(--px)) 0 #5c3419, calc(29 * var(--px)) calc(27 * var(--px)) 0 #5c3419, calc(2 * var(--px)) calc(28 * var(--px)) 0 #3b1f0e, calc(3 * var(--px)) calc(28 * var(--px)) 0 #3b1f0e, calc(4 * var(--px)) calc(28 * var(--px)) 0 #3b1f0e, calc(5 * var(--px)) calc(28 * var(--px)) 0 #3b1f0e, calc(6 * var(--px)) calc(28 * var(--px)) 0 #3b1f0e, calc(7 * var(--px)) calc(28 * var(--px)) 0 #3b1f0e, calc(8 * var(--px)) calc(28 * var(--px)) 0 #3b1f0e, calc(9 * var(--px)) calc(28 * var(--px)) 0 #3b1f0e, calc(10 * var(--px)) calc(28 * var(--px)) 0 #3b1f0e, calc(11 * var(--px)) calc(28 * var(--px)) 0 #3b1f0e, calc(12 * var(--px)) calc(28 * var(--px)) 0 #3b1f0e, calc(13 * var(--px)) calc(28 * var(--px)) 0 #3b1f0e, calc(14 * var(--px)) calc(28 * var(--px)) 0 #3b1f0e, calc(15 * var(--px)) calc(28 * var(--px)) 0 #3b1f0e, calc(16 * var(--px)) calc(28 * var(--px)) 0 #3b1f0e, calc(17 * var(--px)) calc(28 * var(--px)) 0 #3b1f0e, calc(18 * var(--px)) calc(28 * var(--px)) 0 #3b1f0e, calc(19 * var(--px)) calc(28 * var(--px)) 0 #3b1f0e, calc(20 * var(--px)) calc(28 * var(--px)) 0 #3b1f0e, calc(21 * var(--px)) calc(28 * var(--px)) 0 #3b1f0e, calc(22 * var(--px)) calc(28 * var(--px)) 0 #3b1f0e, calc(23 * var(--px)) calc(28 * var(--px)) 0 #3b1f0e, calc(24 * var(--px)) calc(28 * var(--px)) 0 #3b1f0e, calc(25 * var(--px)) calc(28 * var(--px)) 0 #3b1f0e, calc(26 * var(--px)) calc(28 * var(--px)) 0 #3b1f0e, calc(27 * var(--px)) calc(28 * var(--px)) 0 #3b1f0e, calc(28 * var(--px)) calc(28 * var(--px)) 0 #3b1f0e, calc(29 * var(--px)) calc(28 * var(--px)) 0 #3b1f0e, calc(30 * var(--px)) calc(28 * var(--px)) 0 #3b1f0e; }
+    .tree-4-glow { box-shadow: calc(14 * var(--px)) calc(2 * var(--px)) 0 #fbcfe8, calc(15 * var(--px)) calc(2 * var(--px)) 0 #fbcfe8, calc(13 * var(--px)) calc(3 * var(--px)) 0 #fbcfe8, calc(14 * var(--px)) calc(3 * var(--px)) 0 #f9a8d4, calc(15 * var(--px)) calc(3 * var(--px)) 0 #f472b6, calc(16 * var(--px)) calc(3 * var(--px)) 0 #fbcfe8, calc(13 * var(--px)) calc(4 * var(--px)) 0 #f9a8d4, calc(14 * var(--px)) calc(4 * var(--px)) 0 #f472b6, calc(15 * var(--px)) calc(4 * var(--px)) 0 #f472b6, calc(16 * var(--px)) calc(4 * var(--px)) 0 #f9a8d4, calc(7 * var(--px)) calc(5 * var(--px)) 0 #fbcfe8, calc(8 * var(--px)) calc(5 * var(--px)) 0 #f9a8d4, calc(9 * var(--px)) calc(5 * var(--px)) 0 #f472b6, calc(10 * var(--px)) calc(5 * var(--px)) 0 #fbcfe8, calc(19 * var(--px)) calc(5 * var(--px)) 0 #fbcfe8, calc(20 * var(--px)) calc(5 * var(--px)) 0 #f9a8d4, calc(21 * var(--px)) calc(5 * var(--px)) 0 #f472b6, calc(22 * var(--px)) calc(5 * var(--px)) 0 #fbcfe8, calc(7 * var(--px)) calc(6 * var(--px)) 0 #f9a8d4, calc(8 * var(--px)) calc(6 * var(--px)) 0 #f472b6, calc(9 * var(--px)) calc(6 * var(--px)) 0 #f472b6, calc(10 * var(--px)) calc(6 * var(--px)) 0 #f9a8d4, calc(19 * var(--px)) calc(6 * var(--px)) 0 #f9a8d4, calc(20 * var(--px)) calc(6 * var(--px)) 0 #f472b6, calc(21 * var(--px)) calc(6 * var(--px)) 0 #f472b6, calc(22 * var(--px)) calc(6 * var(--px)) 0 #f9a8d4, calc(11 * var(--px)) calc(8 * var(--px)) 0 #fbcfe8, calc(12 * var(--px)) calc(8 * var(--px)) 0 #f9a8d4, calc(13 * var(--px)) calc(8 * var(--px)) 0 #f472b6, calc(14 * var(--px)) calc(8 * var(--px)) 0 #fbcfe8, calc(17 * var(--px)) calc(8 * var(--px)) 0 #fbcfe8, calc(18 * var(--px)) calc(8 * var(--px)) 0 #f9a8d4, calc(19 * var(--px)) calc(8 * var(--px)) 0 #f472b6, calc(20 * var(--px)) calc(8 * var(--px)) 0 #fbcfe8, calc(11 * var(--px)) calc(9 * var(--px)) 0 #f9a8d4, calc(12 * var(--px)) calc(9 * var(--px)) 0 #f472b6, calc(13 * var(--px)) calc(9 * var(--px)) 0 #f472b6, calc(14 * var(--px)) calc(9 * var(--px)) 0 #f9a8d4, calc(17 * var(--px)) calc(9 * var(--px)) 0 #f9a8d4, calc(18 * var(--px)) calc(9 * var(--px)) 0 #f472b6, calc(19 * var(--px)) calc(9 * var(--px)) 0 #f472b6, calc(20 * var(--px)) calc(9 * var(--px)) 0 #f9a8d4, calc(14 * var(--px)) calc(11 * var(--px)) 0 #fbcfe8, calc(15 * var(--px)) calc(11 * var(--px)) 0 #f9a8d4, calc(16 * var(--px)) calc(11 * var(--px)) 0 #f472b6, calc(17 * var(--px)) calc(11 * var(--px)) 0 #fbcfe8, calc(14 * var(--px)) calc(12 * var(--px)) 0 #f9a8d4, calc(15 * var(--px)) calc(12 * var(--px)) 0 #f472b6, calc(16 * var(--px)) calc(12 * var(--px)) 0 #f472b6, calc(17 * var(--px)) calc(12 * var(--px)) 0 #f9a8d4, calc(11 * var(--px)) calc(24 * var(--px)) 0 #f9a8d4, calc(22 * var(--px)) calc(24 * var(--px)) 0 #f9a8d4, calc(6 * var(--px)) calc(26 * var(--px)) 0 #fde047, calc(11 * var(--px)) calc(26 * var(--px)) 0 #f9a8d4, calc(22 * var(--px)) calc(26 * var(--px)) 0 #f9a8d4, calc(27 * var(--px)) calc(26 * var(--px)) 0 #fde047; animation: blossomGlow 2.0s ease-in-out infinite; }
+
+    .tree-5-base { box-shadow: calc(10 * var(--px)) calc(1 * var(--px)) 0 #bef264, calc(11 * var(--px)) calc(1 * var(--px)) 0 #bef264, calc(12 * var(--px)) calc(1 * var(--px)) 0 #bef264, calc(13 * var(--px)) calc(1 * var(--px)) 0 #bef264, calc(14 * var(--px)) calc(1 * var(--px)) 0 #bef264, calc(15 * var(--px)) calc(1 * var(--px)) 0 #bef264, calc(16 * var(--px)) calc(1 * var(--px)) 0 #bef264, calc(17 * var(--px)) calc(1 * var(--px)) 0 #bef264, calc(18 * var(--px)) calc(1 * var(--px)) 0 #bef264, calc(19 * var(--px)) calc(1 * var(--px)) 0 #bef264, calc(8 * var(--px)) calc(2 * var(--px)) 0 #bef264, calc(9 * var(--px)) calc(2 * var(--px)) 0 #bef264, calc(10 * var(--px)) calc(2 * var(--px)) 0 #4ade80, calc(11 * var(--px)) calc(2 * var(--px)) 0 #4ade80, calc(12 * var(--px)) calc(2 * var(--px)) 0 #4ade80, calc(13 * var(--px)) calc(2 * var(--px)) 0 #4ade80, calc(14 * var(--px)) calc(2 * var(--px)) 0 #4ade80, calc(15 * var(--px)) calc(2 * var(--px)) 0 #4ade80, calc(16 * var(--px)) calc(2 * var(--px)) 0 #4ade80, calc(17 * var(--px)) calc(2 * var(--px)) 0 #4ade80, calc(18 * var(--px)) calc(2 * var(--px)) 0 #4ade80, calc(19 * var(--px)) calc(2 * var(--px)) 0 #4ade80, calc(20 * var(--px)) calc(2 * var(--px)) 0 #bef264, calc(21 * var(--px)) calc(2 * var(--px)) 0 #bef264, calc(4 * var(--px)) calc(3 * var(--px)) 0 #bef264, calc(5 * var(--px)) calc(3 * var(--px)) 0 #bef264, calc(6 * var(--px)) calc(3 * var(--px)) 0 #4ade80, calc(7 * var(--px)) calc(3 * var(--px)) 0 #4ade80, calc(8 * var(--px)) calc(3 * var(--px)) 0 #4ade80, calc(9 * var(--px)) calc(3 * var(--px)) 0 #bef264, calc(10 * var(--px)) calc(3 * var(--px)) 0 #bef264, calc(11 * var(--px)) calc(3 * var(--px)) 0 #4ade80, calc(12 * var(--px)) calc(3 * var(--px)) 0 #4ade80, calc(13 * var(--px)) calc(3 * var(--px)) 0 #4ade80, calc(16 * var(--px)) calc(3 * var(--px)) 0 #4ade80, calc(17 * var(--px)) calc(3 * var(--px)) 0 #4ade80, calc(18 * var(--px)) calc(3 * var(--px)) 0 #4ade80, calc(19 * var(--px)) calc(3 * var(--px)) 0 #bef264, calc(20 * var(--px)) calc(3 * var(--px)) 0 #bef264, calc(21 * var(--px)) calc(3 * var(--px)) 0 #4ade80, calc(22 * var(--px)) calc(3 * var(--px)) 0 #4ade80, calc(23 * var(--px)) calc(3 * var(--px)) 0 #4ade80, calc(24 * var(--px)) calc(3 * var(--px)) 0 #bef264, calc(25 * var(--px)) calc(3 * var(--px)) 0 #bef264, calc(3 * var(--px)) calc(4 * var(--px)) 0 #bef264, calc(4 * var(--px)) calc(4 * var(--px)) 0 #4ade80, calc(5 * var(--px)) calc(4 * var(--px)) 0 #4ade80, calc(6 * var(--px)) calc(4 * var(--px)) 0 #4ade80, calc(7 * var(--px)) calc(4 * var(--px)) 0 #4ade80, calc(8 * var(--px)) calc(4 * var(--px)) 0 #4ade80, calc(9 * var(--px)) calc(4 * var(--px)) 0 #4ade80, calc(10 * var(--px)) calc(4 * var(--px)) 0 #4ade80, calc(11 * var(--px)) calc(4 * var(--px)) 0 #4ade80, calc(12 * var(--px)) calc(4 * var(--px)) 0 #4ade80, calc(17 * var(--px)) calc(4 * var(--px)) 0 #4ade80, calc(18 * var(--px)) calc(4 * var(--px)) 0 #4ade80, calc(19 * var(--px)) calc(4 * var(--px)) 0 #4ade80, calc(20 * var(--px)) calc(4 * var(--px)) 0 #4ade80, calc(21 * var(--px)) calc(4 * var(--px)) 0 #4ade80, calc(22 * var(--px)) calc(4 * var(--px)) 0 #4ade80, calc(23 * var(--px)) calc(4 * var(--px)) 0 #4ade80, calc(24 * var(--px)) calc(4 * var(--px)) 0 #4ade80, calc(25 * var(--px)) calc(4 * var(--px)) 0 #4ade80, calc(26 * var(--px)) calc(4 * var(--px)) 0 #bef264, calc(2 * var(--px)) calc(5 * var(--px)) 0 #bef264, calc(3 * var(--px)) calc(5 * var(--px)) 0 #4ade80, calc(4 * var(--px)) calc(5 * var(--px)) 0 #4ade80, calc(9 * var(--px)) calc(5 * var(--px)) 0 #4ade80, calc(10 * var(--px)) calc(5 * var(--px)) 0 #4ade80, calc(11 * var(--px)) calc(5 * var(--px)) 0 #4ade80, calc(12 * var(--px)) calc(5 * var(--px)) 0 #4ade80, calc(13 * var(--px)) calc(5 * var(--px)) 0 #4ade80, calc(14 * var(--px)) calc(5 * var(--px)) 0 #4ade80, calc(15 * var(--px)) calc(5 * var(--px)) 0 #4ade80, calc(16 * var(--px)) calc(5 * var(--px)) 0 #4ade80, calc(17 * var(--px)) calc(5 * var(--px)) 0 #4ade80, calc(18 * var(--px)) calc(5 * var(--px)) 0 #4ade80, calc(19 * var(--px)) calc(5 * var(--px)) 0 #4ade80, calc(20 * var(--px)) calc(5 * var(--px)) 0 #4ade80, calc(25 * var(--px)) calc(5 * var(--px)) 0 #4ade80, calc(26 * var(--px)) calc(5 * var(--px)) 0 #4ade80, calc(27 * var(--px)) calc(5 * var(--px)) 0 #bef264, calc(1 * var(--px)) calc(6 * var(--px)) 0 #bef264, calc(2 * var(--px)) calc(6 * var(--px)) 0 #4ade80, calc(3 * var(--px)) calc(6 * var(--px)) 0 #4ade80, calc(4 * var(--px)) calc(6 * var(--px)) 0 #4ade80, calc(9 * var(--px)) calc(6 * var(--px)) 0 #4ade80, calc(10 * var(--px)) calc(6 * var(--px)) 0 #4ade80, calc(11 * var(--px)) calc(6 * var(--px)) 0 #bef264, calc(12 * var(--px)) calc(6 * var(--px)) 0 #bef264, calc(13 * var(--px)) calc(6 * var(--px)) 0 #4ade80, calc(14 * var(--px)) calc(6 * var(--px)) 0 #4ade80, calc(15 * var(--px)) calc(6 * var(--px)) 0 #4ade80, calc(16 * var(--px)) calc(6 * var(--px)) 0 #4ade80, calc(17 * var(--px)) calc(6 * var(--px)) 0 #bef264, calc(18 * var(--px)) calc(6 * var(--px)) 0 #bef264, calc(19 * var(--px)) calc(6 * var(--px)) 0 #4ade80, calc(20 * var(--px)) calc(6 * var(--px)) 0 #4ade80, calc(25 * var(--px)) calc(6 * var(--px)) 0 #4ade80, calc(26 * var(--px)) calc(6 * var(--px)) 0 #4ade80, calc(27 * var(--px)) calc(6 * var(--px)) 0 #4ade80, calc(28 * var(--px)) calc(6 * var(--px)) 0 #bef264, calc(1 * var(--px)) calc(7 * var(--px)) 0 #bef264, calc(2 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(3 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(4 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(5 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(6 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(7 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(8 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(9 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(10 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(11 * var(--px)) calc(7 * var(--px)) 0 #16a34a, calc(12 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(13 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(14 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(15 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(16 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(17 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(18 * var(--px)) calc(7 * var(--px)) 0 #16a34a, calc(19 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(20 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(21 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(22 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(23 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(24 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(25 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(26 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(27 * var(--px)) calc(7 * var(--px)) 0 #4ade80, calc(28 * var(--px)) calc(7 * var(--px)) 0 #16a34a, calc(0 * var(--px)) calc(8 * var(--px)) 0 #bef264, calc(1 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(2 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(3 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(4 * var(--px)) calc(8 * var(--px)) 0 #16a34a, calc(5 * var(--px)) calc(8 * var(--px)) 0 #16a34a, calc(6 * var(--px)) calc(8 * var(--px)) 0 #16a34a, calc(7 * var(--px)) calc(8 * var(--px)) 0 #16a34a, calc(8 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(9 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(10 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(11 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(12 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(17 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(18 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(19 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(20 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(21 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(22 * var(--px)) calc(8 * var(--px)) 0 #16a34a, calc(23 * var(--px)) calc(8 * var(--px)) 0 #16a34a, calc(24 * var(--px)) calc(8 * var(--px)) 0 #16a34a, calc(25 * var(--px)) calc(8 * var(--px)) 0 #16a34a, calc(26 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(27 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(28 * var(--px)) calc(8 * var(--px)) 0 #4ade80, calc(29 * var(--px)) calc(8 * var(--px)) 0 #16a34a, calc(0 * var(--px)) calc(9 * var(--px)) 0 #16a34a, calc(1 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(2 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(3 * var(--px)) calc(9 * var(--px)) 0 #16a34a, calc(4 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(5 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(6 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(7 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(8 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(21 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(22 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(23 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(24 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(25 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(26 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(27 * var(--px)) calc(9 * var(--px)) 0 #16a34a, calc(28 * var(--px)) calc(9 * var(--px)) 0 #4ade80, calc(29 * var(--px)) calc(9 * var(--px)) 0 #16a34a, calc(0 * var(--px)) calc(10 * var(--px)) 0 #16a34a, calc(1 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(2 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(3 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(4 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(5 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(6 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(7 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(8 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(13 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(14 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(15 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(16 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(21 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(22 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(23 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(24 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(25 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(26 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(27 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(28 * var(--px)) calc(10 * var(--px)) 0 #4ade80, calc(29 * var(--px)) calc(10 * var(--px)) 0 #16a34a, calc(0 * var(--px)) calc(11 * var(--px)) 0 #16a34a, calc(1 * var(--px)) calc(11 * var(--px)) 0 #4ade80, calc(2 * var(--px)) calc(11 * var(--px)) 0 #4ade80, calc(3 * var(--px)) calc(11 * var(--px)) 0 #4ade80, calc(4 * var(--px)) calc(11 * var(--px)) 0 #16a34a, calc(5 * var(--px)) calc(11 * var(--px)) 0 #16a34a, calc(6 * var(--px)) calc(11 * var(--px)) 0 #16a34a, calc(7 * var(--px)) calc(11 * var(--px)) 0 #16a34a, calc(8 * var(--px)) calc(11 * var(--px)) 0 #4ade80, calc(9 * var(--px)) calc(11 * var(--px)) 0 #4ade80, calc(10 * var(--px)) calc(11 * var(--px)) 0 #4ade80, calc(13 * var(--px)) calc(11 * var(--px)) 0 #16a34a, calc(14 * var(--px)) calc(11 * var(--px)) 0 #16a34a, calc(15 * var(--px)) calc(11 * var(--px)) 0 #16a34a, calc(16 * var(--px)) calc(11 * var(--px)) 0 #16a34a, calc(19 * var(--px)) calc(11 * var(--px)) 0 #4ade80, calc(20 * var(--px)) calc(11 * var(--px)) 0 #4ade80, calc(21 * var(--px)) calc(11 * var(--px)) 0 #4ade80, calc(22 * var(--px)) calc(11 * var(--px)) 0 #16a34a, calc(23 * var(--px)) calc(11 * var(--px)) 0 #16a34a, calc(24 * var(--px)) calc(11 * var(--px)) 0 #16a34a, calc(25 * var(--px)) calc(11 * var(--px)) 0 #16a34a, calc(26 * var(--px)) calc(11 * var(--px)) 0 #4ade80, calc(27 * var(--px)) calc(11 * var(--px)) 0 #4ade80, calc(28 * var(--px)) calc(11 * var(--px)) 0 #4ade80, calc(29 * var(--px)) calc(11 * var(--px)) 0 #16a34a, calc(1 * var(--px)) calc(12 * var(--px)) 0 #16a34a, calc(2 * var(--px)) calc(12 * var(--px)) 0 #4ade80, calc(3 * var(--px)) calc(12 * var(--px)) 0 #4ade80, calc(4 * var(--px)) calc(12 * var(--px)) 0 #064e3b, calc(5 * var(--px)) calc(12 * var(--px)) 0 #064e3b, calc(6 * var(--px)) calc(12 * var(--px)) 0 #064e3b, calc(7 * var(--px)) calc(12 * var(--px)) 0 #064e3b, calc(8 * var(--px)) calc(12 * var(--px)) 0 #064e3b, calc(9 * var(--px)) calc(12 * var(--px)) 0 #4ade80, calc(10 * var(--px)) calc(12 * var(--px)) 0 #4ade80, calc(11 * var(--px)) calc(12 * var(--px)) 0 #4ade80, calc(12 * var(--px)) calc(12 * var(--px)) 0 #4ade80, calc(13 * var(--px)) calc(12 * var(--px)) 0 #4ade80, calc(18 * var(--px)) calc(12 * var(--px)) 0 #4ade80, calc(19 * var(--px)) calc(12 * var(--px)) 0 #4ade80, calc(20 * var(--px)) calc(12 * var(--px)) 0 #4ade80, calc(21 * var(--px)) calc(12 * var(--px)) 0 #4ade80, calc(22 * var(--px)) calc(12 * var(--px)) 0 #064e3b, calc(23 * var(--px)) calc(12 * var(--px)) 0 #064e3b, calc(24 * var(--px)) calc(12 * var(--px)) 0 #064e3b, calc(25 * var(--px)) calc(12 * var(--px)) 0 #064e3b, calc(26 * var(--px)) calc(12 * var(--px)) 0 #064e3b, calc(27 * var(--px)) calc(12 * var(--px)) 0 #16a34a, calc(28 * var(--px)) calc(12 * var(--px)) 0 #16a34a, calc(1 * var(--px)) calc(13 * var(--px)) 0 #064e3b, calc(2 * var(--px)) calc(13 * var(--px)) 0 #064e3b, calc(3 * var(--px)) calc(13 * var(--px)) 0 #14532d, calc(4 * var(--px)) calc(13 * var(--px)) 0 #14532d, calc(5 * var(--px)) calc(13 * var(--px)) 0 #14532d, calc(6 * var(--px)) calc(13 * var(--px)) 0 #14532d, calc(7 * var(--px)) calc(13 * var(--px)) 0 #14532d, calc(8 * var(--px)) calc(13 * var(--px)) 0 #14532d, calc(9 * var(--px)) calc(13 * var(--px)) 0 #14532d, calc(10 * var(--px)) calc(13 * var(--px)) 0 #14532d, calc(11 * var(--px)) calc(13 * var(--px)) 0 #14532d, calc(12 * var(--px)) calc(13 * var(--px)) 0 #14532d, calc(13 * var(--px)) calc(13 * var(--px)) 0 #14532d, calc(18 * var(--px)) calc(13 * var(--px)) 0 #14532d, calc(19 * var(--px)) calc(13 * var(--px)) 0 #14532d, calc(20 * var(--px)) calc(13 * var(--px)) 0 #14532d, calc(21 * var(--px)) calc(13 * var(--px)) 0 #14532d, calc(22 * var(--px)) calc(13 * var(--px)) 0 #14532d, calc(23 * var(--px)) calc(13 * var(--px)) 0 #14532d, calc(24 * var(--px)) calc(13 * var(--px)) 0 #14532d, calc(25 * var(--px)) calc(13 * var(--px)) 0 #14532d, calc(26 * var(--px)) calc(13 * var(--px)) 0 #14532d, calc(27 * var(--px)) calc(13 * var(--px)) 0 #064e3b, calc(28 * var(--px)) calc(13 * var(--px)) 0 #064e3b, calc(3 * var(--px)) calc(14 * var(--px)) 0 #064e3b, calc(4 * var(--px)) calc(14 * var(--px)) 0 #064e3b, calc(5 * var(--px)) calc(14 * var(--px)) 0 #064e3b, calc(6 * var(--px)) calc(14 * var(--px)) 0 #064e3b, calc(7 * var(--px)) calc(14 * var(--px)) 0 #064e3b, calc(8 * var(--px)) calc(14 * var(--px)) 0 #14532d, calc(9 * var(--px)) calc(14 * var(--px)) 0 #14532d, calc(10 * var(--px)) calc(14 * var(--px)) 0 #14532d, calc(11 * var(--px)) calc(14 * var(--px)) 0 #14532d, calc(13 * var(--px)) calc(14 * var(--px)) 0 #542e14, calc(14 * var(--px)) calc(14 * var(--px)) 0 #a16236, calc(15 * var(--px)) calc(14 * var(--px)) 0 #7c4722, calc(16 * var(--px)) calc(14 * var(--px)) 0 #542e14, calc(17 * var(--px)) calc(14 * var(--px)) 0 #a16236, calc(18 * var(--px)) calc(14 * var(--px)) 0 #7c4722, calc(20 * var(--px)) calc(14 * var(--px)) 0 #14532d, calc(21 * var(--px)) calc(14 * var(--px)) 0 #14532d, calc(22 * var(--px)) calc(14 * var(--px)) 0 #14532d, calc(23 * var(--px)) calc(14 * var(--px)) 0 #14532d, calc(24 * var(--px)) calc(14 * var(--px)) 0 #064e3b, calc(25 * var(--px)) calc(14 * var(--px)) 0 #064e3b, calc(26 * var(--px)) calc(14 * var(--px)) 0 #064e3b, calc(27 * var(--px)) calc(14 * var(--px)) 0 #064e3b, calc(7 * var(--px)) calc(15 * var(--px)) 0 #064e3b, calc(8 * var(--px)) calc(15 * var(--px)) 0 #064e3b, calc(9 * var(--px)) calc(15 * var(--px)) 0 #064e3b, calc(10 * var(--px)) calc(15 * var(--px)) 0 #064e3b, calc(12 * var(--px)) calc(15 * var(--px)) 0 #542e14, calc(13 * var(--px)) calc(15 * var(--px)) 0 #a16236, calc(14 * var(--px)) calc(15 * var(--px)) 0 #7c4722, calc(17 * var(--px)) calc(15 * var(--px)) 0 #542e14, calc(18 * var(--px)) calc(15 * var(--px)) 0 #a16236, calc(19 * var(--px)) calc(15 * var(--px)) 0 #7c4722, calc(21 * var(--px)) calc(15 * var(--px)) 0 #064e3b, calc(22 * var(--px)) calc(15 * var(--px)) 0 #064e3b, calc(23 * var(--px)) calc(15 * var(--px)) 0 #064e3b, calc(12 * var(--px)) calc(16 * var(--px)) 0 #542e14, calc(13 * var(--px)) calc(16 * var(--px)) 0 #a16236, calc(14 * var(--px)) calc(16 * var(--px)) 0 #7c4722, calc(15 * var(--px)) calc(16 * var(--px)) 0 #7c4722, calc(17 * var(--px)) calc(16 * var(--px)) 0 #542e14, calc(18 * var(--px)) calc(16 * var(--px)) 0 #a16236, calc(19 * var(--px)) calc(16 * var(--px)) 0 #7c4722, calc(13 * var(--px)) calc(17 * var(--px)) 0 #542e14, calc(14 * var(--px)) calc(17 * var(--px)) 0 #542e14, calc(15 * var(--px)) calc(17 * var(--px)) 0 #542e14, calc(16 * var(--px)) calc(17 * var(--px)) 0 #a16236, calc(17 * var(--px)) calc(17 * var(--px)) 0 #a16236, calc(18 * var(--px)) calc(17 * var(--px)) 0 #7c4722, calc(13 * var(--px)) calc(18 * var(--px)) 0 #542e14, calc(14 * var(--px)) calc(18 * var(--px)) 0 #542e14, calc(15 * var(--px)) calc(18 * var(--px)) 0 #542e14, calc(16 * var(--px)) calc(18 * var(--px)) 0 #361b0a, calc(17 * var(--px)) calc(18 * var(--px)) 0 #a16236, calc(18 * var(--px)) calc(18 * var(--px)) 0 #a16236, calc(19 * var(--px)) calc(18 * var(--px)) 0 #7c4722, calc(20 * var(--px)) calc(18 * var(--px)) 0 #7c4722, calc(12 * var(--px)) calc(19 * var(--px)) 0 #542e14, calc(13 * var(--px)) calc(19 * var(--px)) 0 #542e14, calc(14 * var(--px)) calc(19 * var(--px)) 0 #542e14, calc(15 * var(--px)) calc(19 * var(--px)) 0 #542e14, calc(16 * var(--px)) calc(19 * var(--px)) 0 #361b0a, calc(17 * var(--px)) calc(19 * var(--px)) 0 #a16236, calc(18 * var(--px)) calc(19 * var(--px)) 0 #a16236, calc(19 * var(--px)) calc(19 * var(--px)) 0 #7c4722, calc(20 * var(--px)) calc(19 * var(--px)) 0 #7c4722, calc(21 * var(--px)) calc(19 * var(--px)) 0 #7c4722, calc(12 * var(--px)) calc(20 * var(--px)) 0 #542e14, calc(13 * var(--px)) calc(20 * var(--px)) 0 #542e14, calc(14 * var(--px)) calc(20 * var(--px)) 0 #542e14, calc(15 * var(--px)) calc(20 * var(--px)) 0 #542e14, calc(16 * var(--px)) calc(20 * var(--px)) 0 #361b0a, calc(17 * var(--px)) calc(20 * var(--px)) 0 #a16236, calc(18 * var(--px)) calc(20 * var(--px)) 0 #a16236, calc(19 * var(--px)) calc(20 * var(--px)) 0 #7c4722, calc(20 * var(--px)) calc(20 * var(--px)) 0 #7c4722, calc(21 * var(--px)) calc(20 * var(--px)) 0 #7c4722, calc(11 * var(--px)) calc(21 * var(--px)) 0 #542e14, calc(12 * var(--px)) calc(21 * var(--px)) 0 #542e14, calc(13 * var(--px)) calc(21 * var(--px)) 0 #542e14, calc(14 * var(--px)) calc(21 * var(--px)) 0 #542e14, calc(15 * var(--px)) calc(21 * var(--px)) 0 #542e14, calc(16 * var(--px)) calc(21 * var(--px)) 0 #361b0a, calc(17 * var(--px)) calc(21 * var(--px)) 0 #a16236, calc(18 * var(--px)) calc(21 * var(--px)) 0 #a16236, calc(19 * var(--px)) calc(21 * var(--px)) 0 #7c4722, calc(20 * var(--px)) calc(21 * var(--px)) 0 #7c4722, calc(21 * var(--px)) calc(21 * var(--px)) 0 #7c4722, calc(22 * var(--px)) calc(21 * var(--px)) 0 #7c4722, calc(10 * var(--px)) calc(22 * var(--px)) 0 #542e14, calc(11 * var(--px)) calc(22 * var(--px)) 0 #542e14, calc(12 * var(--px)) calc(22 * var(--px)) 0 #542e14, calc(13 * var(--px)) calc(22 * var(--px)) 0 #542e14, calc(14 * var(--px)) calc(22 * var(--px)) 0 #542e14, calc(15 * var(--px)) calc(22 * var(--px)) 0 #542e14, calc(16 * var(--px)) calc(22 * var(--px)) 0 #361b0a, calc(17 * var(--px)) calc(22 * var(--px)) 0 #a16236, calc(18 * var(--px)) calc(22 * var(--px)) 0 #a16236, calc(19 * var(--px)) calc(22 * var(--px)) 0 #7c4722, calc(20 * var(--px)) calc(22 * var(--px)) 0 #7c4722, calc(21 * var(--px)) calc(22 * var(--px)) 0 #7c4722, calc(22 * var(--px)) calc(22 * var(--px)) 0 #7c4722, calc(23 * var(--px)) calc(22 * var(--px)) 0 #7c4722, calc(8 * var(--px)) calc(23 * var(--px)) 0 #064e3b, calc(9 * var(--px)) calc(23 * var(--px)) 0 #064e3b, calc(10 * var(--px)) calc(23 * var(--px)) 0 #542e14, calc(11 * var(--px)) calc(23 * var(--px)) 0 #542e14, calc(12 * var(--px)) calc(23 * var(--px)) 0 #542e14, calc(13 * var(--px)) calc(23 * var(--px)) 0 #542e14, calc(14 * var(--px)) calc(23 * var(--px)) 0 #542e14, calc(16 * var(--px)) calc(23 * var(--px)) 0 #542e14, calc(17 * var(--px)) calc(23 * var(--px)) 0 #a16236, calc(18 * var(--px)) calc(23 * var(--px)) 0 #a16236, calc(19 * var(--px)) calc(23 * var(--px)) 0 #7c4722, calc(22 * var(--px)) calc(23 * var(--px)) 0 #7c4722, calc(23 * var(--px)) calc(23 * var(--px)) 0 #7c4722, calc(24 * var(--px)) calc(23 * var(--px)) 0 #7c4722, calc(25 * var(--px)) calc(23 * var(--px)) 0 #064e3b, calc(26 * var(--px)) calc(23 * var(--px)) 0 #064e3b, calc(6 * var(--px)) calc(24 * var(--px)) 0 #064e3b, calc(7 * var(--px)) calc(24 * var(--px)) 0 #064e3b, calc(8 * var(--px)) calc(24 * var(--px)) 0 #16a34a, calc(9 * var(--px)) calc(24 * var(--px)) 0 #16a34a, calc(10 * var(--px)) calc(24 * var(--px)) 0 #542e14, calc(11 * var(--px)) calc(24 * var(--px)) 0 #542e14, calc(12 * var(--px)) calc(24 * var(--px)) 0 #542e14, calc(16 * var(--px)) calc(24 * var(--px)) 0 #542e14, calc(17 * var(--px)) calc(24 * var(--px)) 0 #a16236, calc(18 * var(--px)) calc(24 * var(--px)) 0 #a16236, calc(19 * var(--px)) calc(24 * var(--px)) 0 #7c4722, calc(24 * var(--px)) calc(24 * var(--px)) 0 #7c4722, calc(25 * var(--px)) calc(24 * var(--px)) 0 #16a34a, calc(26 * var(--px)) calc(24 * var(--px)) 0 #16a34a, calc(27 * var(--px)) calc(24 * var(--px)) 0 #064e3b, calc(28 * var(--px)) calc(24 * var(--px)) 0 #064e3b, calc(5 * var(--px)) calc(25 * var(--px)) 0 #064e3b, calc(6 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(7 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(8 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(9 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(11 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(12 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(13 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(14 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(15 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(16 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(17 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(18 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(19 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(20 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(21 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(22 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(23 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(24 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(26 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(27 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(28 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(29 * var(--px)) calc(25 * var(--px)) 0 #16a34a, calc(30 * var(--px)) calc(25 * var(--px)) 0 #064e3b, calc(4 * var(--px)) calc(26 * var(--px)) 0 #064e3b, calc(5 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(6 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(8 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(9 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(10 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(11 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(13 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(14 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(15 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(16 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(17 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(18 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(19 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(20 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(21 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(22 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(24 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(25 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(26 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(27 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(29 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(30 * var(--px)) calc(26 * var(--px)) 0 #16a34a, calc(31 * var(--px)) calc(26 * var(--px)) 0 #064e3b, calc(4 * var(--px)) calc(27 * var(--px)) 0 #542e14, calc(5 * var(--px)) calc(27 * var(--px)) 0 #542e14, calc(6 * var(--px)) calc(27 * var(--px)) 0 #542e14, calc(7 * var(--px)) calc(27 * var(--px)) 0 #542e14, calc(8 * var(--px)) calc(27 * var(--px)) 0 #542e14, calc(9 * var(--px)) calc(27 * var(--px)) 0 #542e14, calc(10 * var(--px)) calc(27 * var(--px)) 0 #542e14, calc(11 * var(--px)) calc(27 * var(--px)) 0 #542e14, calc(12 * var(--px)) calc(27 * var(--px)) 0 #542e14, calc(13 * var(--px)) calc(27 * var(--px)) 0 #542e14, calc(14 * var(--px)) calc(27 * var(--px)) 0 #542e14, calc(15 * var(--px)) calc(27 * var(--px)) 0 #542e14, calc(16 * var(--px)) calc(27 * var(--px)) 0 #542e14, calc(17 * var(--px)) calc(27 * var(--px)) 0 #542e14, calc(18 * var(--px)) calc(27 * var(--px)) 0 #542e14, calc(19 * var(--px)) calc(27 * var(--px)) 0 #542e14, calc(20 * var(--px)) calc(27 * var(--px)) 0 #542e14, calc(21 * var(--px)) calc(27 * var(--px)) 0 #542e14, calc(22 * var(--px)) calc(27 * var(--px)) 0 #542e14, calc(23 * var(--px)) calc(27 * var(--px)) 0 #542e14, calc(24 * var(--px)) calc(27 * var(--px)) 0 #542e14, calc(25 * var(--px)) calc(27 * var(--px)) 0 #542e14, calc(26 * var(--px)) calc(27 * var(--px)) 0 #542e14, calc(27 * var(--px)) calc(27 * var(--px)) 0 #542e14, calc(28 * var(--px)) calc(27 * var(--px)) 0 #542e14, calc(29 * var(--px)) calc(27 * var(--px)) 0 #542e14, calc(3 * var(--px)) calc(28 * var(--px)) 0 #361b0a, calc(4 * var(--px)) calc(28 * var(--px)) 0 #361b0a, calc(5 * var(--px)) calc(28 * var(--px)) 0 #361b0a, calc(6 * var(--px)) calc(28 * var(--px)) 0 #361b0a, calc(7 * var(--px)) calc(28 * var(--px)) 0 #361b0a, calc(8 * var(--px)) calc(28 * var(--px)) 0 #361b0a, calc(9 * var(--px)) calc(28 * var(--px)) 0 #361b0a, calc(10 * var(--px)) calc(28 * var(--px)) 0 #361b0a, calc(11 * var(--px)) calc(28 * var(--px)) 0 #361b0a, calc(12 * var(--px)) calc(28 * var(--px)) 0 #361b0a, calc(13 * var(--px)) calc(28 * var(--px)) 0 #361b0a, calc(14 * var(--px)) calc(28 * var(--px)) 0 #361b0a, calc(15 * var(--px)) calc(28 * var(--px)) 0 #361b0a, calc(16 * var(--px)) calc(28 * var(--px)) 0 #361b0a, calc(17 * var(--px)) calc(28 * var(--px)) 0 #361b0a, calc(18 * var(--px)) calc(28 * var(--px)) 0 #361b0a, calc(19 * var(--px)) calc(28 * var(--px)) 0 #361b0a, calc(20 * var(--px)) calc(28 * var(--px)) 0 #361b0a, calc(21 * var(--px)) calc(28 * var(--px)) 0 #361b0a, calc(22 * var(--px)) calc(28 * var(--px)) 0 #361b0a, calc(23 * var(--px)) calc(28 * var(--px)) 0 #361b0a, calc(24 * var(--px)) calc(28 * var(--px)) 0 #361b0a, calc(25 * var(--px)) calc(28 * var(--px)) 0 #361b0a, calc(26 * var(--px)) calc(28 * var(--px)) 0 #361b0a, calc(27 * var(--px)) calc(28 * var(--px)) 0 #361b0a, calc(28 * var(--px)) calc(28 * var(--px)) 0 #361b0a, calc(29 * var(--px)) calc(28 * var(--px)) 0 #361b0a, calc(30 * var(--px)) calc(28 * var(--px)) 0 #361b0a; }
+    .tree-5-glow { box-shadow: calc(10 * var(--px)) calc(0 * var(--px)) 0 #ecfccb, calc(11 * var(--px)) calc(0 * var(--px)) 0 #ecfccb, calc(12 * var(--px)) calc(0 * var(--px)) 0 #ecfccb, calc(13 * var(--px)) calc(0 * var(--px)) 0 #ecfccb, calc(14 * var(--px)) calc(0 * var(--px)) 0 #ecfccb, calc(15 * var(--px)) calc(0 * var(--px)) 0 #ecfccb, calc(16 * var(--px)) calc(0 * var(--px)) 0 #ecfccb, calc(17 * var(--px)) calc(0 * var(--px)) 0 #ecfccb, calc(18 * var(--px)) calc(0 * var(--px)) 0 #ecfccb, calc(19 * var(--px)) calc(0 * var(--px)) 0 #ecfccb, calc(8 * var(--px)) calc(1 * var(--px)) 0 #ecfccb, calc(9 * var(--px)) calc(1 * var(--px)) 0 #ecfccb, calc(20 * var(--px)) calc(1 * var(--px)) 0 #ecfccb, calc(21 * var(--px)) calc(1 * var(--px)) 0 #ecfccb, calc(6 * var(--px)) calc(2 * var(--px)) 0 #ecfccb, calc(7 * var(--px)) calc(2 * var(--px)) 0 #ecfccb, calc(22 * var(--px)) calc(2 * var(--px)) 0 #ecfccb, calc(23 * var(--px)) calc(2 * var(--px)) 0 #ecfccb, calc(14 * var(--px)) calc(3 * var(--px)) 0 #fef08a, calc(15 * var(--px)) calc(3 * var(--px)) 0 #fef08a, calc(13 * var(--px)) calc(4 * var(--px)) 0 #facc15, calc(14 * var(--px)) calc(4 * var(--px)) 0 #fef08a, calc(15 * var(--px)) calc(4 * var(--px)) 0 #fef08a, calc(16 * var(--px)) calc(4 * var(--px)) 0 #facc15, calc(6 * var(--px)) calc(5 * var(--px)) 0 #f9a8d4, calc(7 * var(--px)) calc(5 * var(--px)) 0 #fb7185, calc(22 * var(--px)) calc(5 * var(--px)) 0 #f9a8d4, calc(23 * var(--px)) calc(5 * var(--px)) 0 #fb7185, calc(5 * var(--px)) calc(6 * var(--px)) 0 #f9a8d4, calc(6 * var(--px)) calc(6 * var(--px)) 0 #fb7185, calc(7 * var(--px)) calc(6 * var(--px)) 0 #fb7185, calc(8 * var(--px)) calc(6 * var(--px)) 0 #f9a8d4, calc(21 * var(--px)) calc(6 * var(--px)) 0 #f9a8d4, calc(22 * var(--px)) calc(6 * var(--px)) 0 #fb7185, calc(23 * var(--px)) calc(6 * var(--px)) 0 #fb7185, calc(24 * var(--px)) calc(6 * var(--px)) 0 #f9a8d4, calc(13 * var(--px)) calc(8 * var(--px)) 0 #facc15, calc(14 * var(--px)) calc(8 * var(--px)) 0 #fef08a, calc(15 * var(--px)) calc(8 * var(--px)) 0 #fef08a, calc(16 * var(--px)) calc(8 * var(--px)) 0 #facc15, calc(10 * var(--px)) calc(9 * var(--px)) 0 #f9a8d4, calc(11 * var(--px)) calc(9 * var(--px)) 0 #fb7185, calc(13 * var(--px)) calc(9 * var(--px)) 0 #facc15, calc(14 * var(--px)) calc(9 * var(--px)) 0 #fef08a, calc(15 * var(--px)) calc(9 * var(--px)) 0 #fef08a, calc(16 * var(--px)) calc(9 * var(--px)) 0 #facc15, calc(18 * var(--px)) calc(9 * var(--px)) 0 #f9a8d4, calc(19 * var(--px)) calc(9 * var(--px)) 0 #fb7185, calc(9 * var(--px)) calc(10 * var(--px)) 0 #f9a8d4, calc(10 * var(--px)) calc(10 * var(--px)) 0 #fb7185, calc(11 * var(--px)) calc(10 * var(--px)) 0 #fb7185, calc(12 * var(--px)) calc(10 * var(--px)) 0 #f9a8d4, calc(17 * var(--px)) calc(10 * var(--px)) 0 #f9a8d4, calc(18 * var(--px)) calc(10 * var(--px)) 0 #fb7185, calc(19 * var(--px)) calc(10 * var(--px)) 0 #fb7185, calc(20 * var(--px)) calc(10 * var(--px)) 0 #f9a8d4, calc(14 * var(--px)) calc(12 * var(--px)) 0 #facc15, calc(15 * var(--px)) calc(12 * var(--px)) 0 #fef08a, calc(16 * var(--px)) calc(12 * var(--px)) 0 #fef08a, calc(17 * var(--px)) calc(12 * var(--px)) 0 #facc15, calc(14 * var(--px)) calc(13 * var(--px)) 0 #facc15, calc(15 * var(--px)) calc(13 * var(--px)) 0 #fef08a, calc(16 * var(--px)) calc(13 * var(--px)) 0 #fef08a, calc(17 * var(--px)) calc(13 * var(--px)) 0 #facc15, calc(10 * var(--px)) calc(25 * var(--px)) 0 #f9a8d4, calc(25 * var(--px)) calc(25 * var(--px)) 0 #f9a8d4, calc(7 * var(--px)) calc(26 * var(--px)) 0 #facc15, calc(12 * var(--px)) calc(26 * var(--px)) 0 #f9a8d4, calc(23 * var(--px)) calc(26 * var(--px)) 0 #f9a8d4, calc(28 * var(--px)) calc(26 * var(--px)) 0 #facc15; animation: goldenHourGlow 2.2s ease-in-out infinite; }
+
+    /* Warm sunlight aura behind lush trees */
+    .aura-ring {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      z-index: 3;
+    }
+    .stage[data-level="3"] .aura-ring {
+      width: 240px; height: 240px;
+      background: radial-gradient(circle, rgba(254, 240, 138, 0.26) 0%, transparent 70%);
+      opacity: 1;
+      animation: auraBreathe 3.2s ease-in-out infinite;
+    }
+    .stage[data-level="4"] .aura-ring {
+      width: 270px; height: 270px;
+      background: radial-gradient(circle, rgba(249, 168, 212, 0.28) 0%, rgba(254, 240, 138, 0.16) 50%, transparent 72%);
+      opacity: 1;
+      animation: auraBreathe 2.8s ease-in-out infinite;
+    }
+    .stage[data-level="5"] .aura-ring {
+      width: 320px; height: 320px;
+      background: radial-gradient(circle, rgba(250, 204, 21, 0.35) 0%, rgba(134, 239, 172, 0.18) 50%, transparent 74%);
+      opacity: 1;
+      animation: auraBreathe 2.4s ease-in-out infinite;
+    }
+
+    /* Falling leaves / petals & fireflies */
+    .particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 6;
+    }
+
+    .p-leaf {
+      position: absolute;
+      width: 7px;
+      height: 5px;
+      animation: fallDrift linear infinite;
+    }
+
+    .p-firefly {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 1px;
+      animation: floatFirefly ease-in-out infinite;
+    }
+
+    /* Pixel butterflies for Lv 3-5 */
+    .butterfly {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: #fef08a;
+      box-shadow: -5px -2px 0 #f9a8d4, 5px -2px 0 #f9a8d4;
+      animation: flutterPath 7s ease-in-out infinite;
+      z-index: 7;
+      pointer-events: none;
+    }
+
+    .levelup-flash {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(254,240,138,0.4) 45%, transparent 75%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 20;
+    }
+    .levelup-flash.active {
+      animation: flashBoom 0.6s ease-out forwards;
+    }
+
+    
+
+@keyframes swayGentle {
+      0%, 100% { transform: rotate(-1.5deg); }
+      50% { transform: rotate(1.5deg); }
+    }
+    @keyframes swayMajestic {
+      0%, 100% { transform: rotate(-1.2deg) scale(1); }
+      50% { transform: rotate(1.2deg) scale(1.012); }
+    }
+    @keyframes swayGrand {
+      0%, 100% { transform: rotate(-1deg) scale(1); }
+      50% { transform: rotate(1deg) scale(1.018); }
+    }
+    @keyframes dewSparkle {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.3); }
+    }
+    @keyframes fruitShine {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.25) drop-shadow(0 0 4px rgba(254, 240, 138, 0.7)); }
+    }
+    @keyframes blossomGlow {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.25) drop-shadow(0 0 6px rgba(249, 168, 212, 0.8)); }
+    }
+    @keyframes goldenHourGlow {
+      0%, 100% { filter: brightness(1) drop-shadow(0 0 3px rgba(250, 204, 21, 0.55)); }
+      50% { filter: brightness(1.3) drop-shadow(0 0 10px rgba(254, 240, 138, 0.9)); }
+    }
+    @keyframes auraBreathe {
+      0%, 100% { transform: translate(-50%, -50%) scale(0.96); }
+      50% { transform: translate(-50%, -50%) scale(1.06); }
+    }
+    @keyframes spinSlow {
+      from { transform: translateX(-50%) rotate(0deg); }
+      to { transform: translateX(-50%) rotate(360deg); }
+    }
+    @keyframes driftCloud {
+      0% { transform: translateX(-140px); }
+      100% { transform: translateX(1020px); }
+    }
+    @keyframes fallDrift {
+      0% { transform: translate(0, -20px) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.95; }
+      85% { opacity: 0.85; }
+      100% { transform: translate(65px, 340px) rotate(260deg); opacity: 0; }
+    }
+    @keyframes floatFirefly {
+      0%, 100% { transform: translate(0, 0) scale(0.8); opacity: 0.35; }
+      50% { transform: translate(18px, -28px) scale(1.25); opacity: 1; }
+    }
+    @keyframes flutterPath {
+      0%, 100% { transform: translate(0, 0) scaleX(1); }
+      25% { transform: translate(45px, -24px) scaleX(0.6); }
+      50% { transform: translate(85px, 6px) scaleX(1); }
+      75% { transform: translate(35px, 22px) scaleX(0.6); }
+    }
+    @keyframes flashBoom {
+      0% { opacity: 1; transform: scale(0.85); }
+      100% { opacity: 0; transform: scale(1.25); }
+    }
+    @keyframes sunPulse {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.16); }
+    }
+    @keyframes twinkleStar {
+      0%, 100% { opacity: 0.25; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+    @keyframes flyBird {
+      0% { transform: translateX(-60px) translateY(0); }
+      50% { transform: translateX(480px) translateY(-16px); }
+      100% { transform: translateX(1020px) translateY(4px); }
+    }
+    @keyframes flapWing {
+      0% { box-shadow: -4px -3px 0 #1e293b, 0 0 0 #1e293b, 4px -3px 0 #1e293b; }
+      100% { box-shadow: -4px 2px 0 #1e293b, 0 0 0 #1e293b, 4px 2px 0 #1e293b; }
+    }
+    @keyframes hillBreathe {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(8px); }
+    }
+    @keyframes mistGlide {
+      0%, 100% { transform: translateX(-6%); opacity: 0.45; }
+      50% { transform: translateX(6%); opacity: 0.85; }
+    }
+    @keyframes grassSway {
+      0%, 100% { transform: skewX(-6deg); }
+      50% { transform: skewX(8deg); }
+    }
+
+    
+
+/* === SLIME WATERING & TREE VARIANT STYLES === */
+@keyframes g2vSlimeWater {
+  0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+  25% { transform: translate(8px, -10px) rotate(10deg) scale(1.06, 0.94); }
+  55% { transform: translate(12px, -4px) rotate(14deg) scale(0.95, 1.05); }
+  80% { transform: translate(6px, -8px) rotate(8deg) scale(1.03); }
+}
+
+@keyframes g2vWaterArc {
+  0% { transform: translate(0, 0) scale(0.7); opacity: 0; }
+  25% { opacity: 1; }
+  80% { opacity: 0.95; }
+  100% { transform: translate(58px, 34px) scale(1.1); opacity: 0; }
+}
+
+@keyframes g2vSplashRipple {
+  0% { transform: scale(0.4); opacity: 0.95; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+.g2v-slime-watering {
+  animation: g2vSlimeWater 0.65s ease-in-out infinite;
+}
+
+.g2v-water-drop {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: #38bdf8;
+  box-shadow: 0 0 6px #7dd3fc, 2px 2px 0 #0284c7;
+  animation: g2vWaterArc 0.75s linear infinite;
+}
+
+.g2v-splash-ring {
+  position: absolute;
+  width: 34px;
+  height: 12px;
+  border: 2px solid #7dd3fc;
+  border-radius: 50%;
+  animation: g2vSplashRipple 0.7s ease-out infinite;
+}
+
+.g2v-tree-variant-sunflower {
+  filter: hue-rotate(-14deg) saturate(1.25) brightness(1.06);
+}
+.g2v-tree-variant-cactus {
+  filter: hue-rotate(28deg) saturate(1.15);
+}
+.g2v-tree-variant-mushroom {
+  filter: hue-rotate(140deg) saturate(1.32) brightness(1.08);
+}

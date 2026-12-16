@@ -6,7 +6,7 @@ type Language = 'th' | 'en';
 const translations = {
   th: {
     // ── General / Navbar ──────────────────────────────────────
-    wasteBank: 'ธนาคารขยะ',
+    wasteBank: 'G2V',
     points: 'คะแนน',
     lightMode: 'โหมดสว่าง',
     darkMode: 'โหมดมืด',
@@ -103,7 +103,7 @@ const translations = {
 
     // ── Admin Dashboard ───────────────────────────────────────
     welcomeAdmin: 'ยินดีต้อนรับ ผู้ดูแลระบบ',
-    adminDesc: 'ภาพรวมสรุปข้อมูลทั้งหมดของระบบธนาคารขยะ',
+    adminDesc: 'ภาพรวมสรุปข้อมูลทั้งหมดของระบบ G2V',
     allYear: '-- ทุกเดือน --',
     totalMembersDash: 'สมาชิกทั้งหมด',
     totalBalance: 'ยอดเงินคงเหลือ',
@@ -130,7 +130,6 @@ const translations = {
     searchMember: 'ค้นหาสมาชิก...',
     depositTitle: 'รับฝากขยะ',
     noMembersFound: 'ไม่พบสมาชิก',
-    // 🟢 Filter bar keys
     scanQrDeposit: 'สแกน QR รับฝากขยะ',
     searchUsersPlaceholder: 'ค้นหาชื่อ / username...',
     allGenders: '-- ทุกเพศ --',
@@ -142,7 +141,6 @@ const translations = {
     bannedStatus: 'ระงับ',
     noDataFound: 'ไม่พบสมาชิก',
     tryChangeFilter: 'ลองเปลี่ยนเงื่อนไขการค้นหา',
-    // Deposit Modal
     wasteDepositSystem: 'ระบบรับฝากขยะ',
     scanCustomerQr: 'สแกน QR ลูกค้า',
     openCameraScanQr: 'เปิดกล้องสแกน QR',
@@ -270,7 +268,36 @@ const translations = {
     pwStrGood: 'รหัสผ่านดี',
     pwStrStrong: 'รหัสผ่านแข็งแกร่งมาก',
 
-    // ── User Dashboard ────────────────────────────────────────
+    // ── User Dashboard (Complete) ─────────────────────────────
+    helloUser: 'สวัสดี,',
+    accumulatedPoints: 'แต้มสะสม',
+    showQrCode: 'แสดง QR Code',
+    nextGoal: 'เป้าหมายถัดไป',
+    ecoStats: 'สถิติรักษ์โลกของคุณ',
+    co2Reduced: 'ช่วยลดคาร์บอนได้แล้ว',
+    leaderboardBoard: 'ตารางอันดับรักษ์โลก',
+    yourRank: 'อันดับของคุณ',
+    totalWeight: 'น้ำหนักสะสม',
+    top5: '5 อันดับแรก',
+    seeAllRanks: 'ดูอันดับทั้งหมด',
+    chooseRewards: 'ใช้แต้มสะสมแลกของรางวัลรักษ์โลก',
+    searchRewards: 'ค้นหาของรางวัล...',
+    allPoints: 'ทุกช่วงแต้ม',
+    canRedeemNow: 'แลกได้ทันที',
+    under500: 'ต่ำกว่า 500 แต้ม',
+    from500to1000: '500 - 1,000 แต้ม',
+    over1000: 'มากกว่า 1,000 แต้ม',
+    noRewards: 'ไม่พบของรางวัล',
+    redeemNowBtn: 'แลกรางวัล',
+    received: 'รับแล้ว',
+    cancelled: 'ยกเลิก',
+    pendingStatus: 'รอดำเนินการ',
+    qrTitle: 'คิวอาร์โค้ดสมาชิก',
+    qrSubtitle: 'แสดงให้เจ้าหน้าที่สแกนเมื่อฝากขยะ',
+    qrInstruction: 'ยื่น QR Code นี้ให้เจ้าหน้าที่สแกนเพื่อบันทึกการฝากขยะ',
+    refresh: 'รีเฟรช',
+    saveImage: 'บันทึกรูป',
+    upload: 'อัปโหลด',
     myPoints: 'คะแนนของฉัน',
     totalRecycled: 'รีไซเคิลแล้ว',
     co2Saved: 'CO₂ ที่ลด',
@@ -283,7 +310,7 @@ const translations = {
     availableRewards: 'ของรางวัลที่แลกได้',
     searchReward: 'ค้นหาของรางวัล...',
     filterByPoints: 'กรองตามคะแนน...',
-    notEnoughPoints: 'คะแนนไม่พอ',
+    notEnoughPoints: 'แต้มไม่พอ',
     redeemBtn: 'แลกเลย',
     outOfStock: 'หมดแล้ว',
     noRewardsFound: 'ไม่พบของรางวัล',
@@ -312,7 +339,7 @@ const translations = {
 
   en: {
     // ── General / Navbar ──────────────────────────────────────
-    wasteBank: 'EcoBit Exchange',
+    wasteBank: 'G2V',
     points: 'Points',
     lightMode: 'Light Mode',
     darkMode: 'Dark Mode',
@@ -336,7 +363,7 @@ const translations = {
 
     // ── Landing Page ──────────────────────────────────────────
     smartSystem: 'Smart Recycling System',
-    heroTitle1: 'EcoBit',
+    heroTitle1: 'G2V',
     heroTitle2: 'Exchange',
     heroSubtitle: 'Join us in making the world beautiful by recycling waste. Earn points, get rewards, and help reduce greenhouse gases.',
     getStarted: 'Get Started',
@@ -436,7 +463,6 @@ const translations = {
     searchMember: 'Search members...',
     depositTitle: 'Waste Deposit',
     noMembersFound: 'No members found',
-    // 🟢 Filter bar keys
     scanQrDeposit: 'Scan QR Deposit',
     searchUsersPlaceholder: 'Search name / username...',
     allGenders: '-- All Genders --',
@@ -448,7 +474,6 @@ const translations = {
     bannedStatus: 'Banned',
     noDataFound: 'No members found',
     tryChangeFilter: 'Try adjusting your search filters',
-    // Deposit Modal
     wasteDepositSystem: 'Waste Deposit System',
     scanCustomerQr: 'Scan Customer QR',
     openCameraScanQr: 'Open Camera to Scan QR',
@@ -576,7 +601,36 @@ const translations = {
     pwStrGood: 'Good',
     pwStrStrong: 'Strong',
 
-    // ── User Dashboard ────────────────────────────────────────
+    // ── User Dashboard (Complete) ─────────────────────────────
+    helloUser: 'Hello,',
+    accumulatedPoints: 'Points',
+    showQrCode: 'Show QR Code',
+    nextGoal: 'Next Goal',
+    ecoStats: 'Eco Impact Stats',
+    co2Reduced: 'CO₂ Reduced',
+    leaderboardBoard: 'Eco Leaderboard',
+    yourRank: 'YOUR RANK',
+    totalWeight: 'Total Weight',
+    top5: 'TOP 5',
+    seeAllRanks: 'See All Ranks',
+    chooseRewards: 'Use your points to redeem eco-friendly rewards',
+    searchRewards: 'Search rewards...',
+    allPoints: 'All Points',
+    canRedeemNow: 'Redeemable Now',
+    under500: 'Under 500 pts',
+    from500to1000: '500 - 1,000 pts',
+    over1000: 'Over 1,000 pts',
+    noRewards: 'No rewards available',
+    redeemNowBtn: 'Redeem',
+    received: 'Received',
+    cancelled: 'Cancelled',
+    pendingStatus: 'Pending',
+    qrTitle: 'Member QR Code',
+    qrSubtitle: 'Show staff when depositing waste',
+    qrInstruction: 'Present this QR Code to staff to record your deposit',
+    refresh: 'Refresh',
+    saveImage: 'Save Image',
+    upload: 'Upload',
     myPoints: 'My Points',
     totalRecycled: 'Recycled',
     co2Saved: 'CO₂ Saved',
@@ -627,12 +681,10 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLang] = useState<Language>('th');
-  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     const savedLang = localStorage.getItem('app_lang') as Language;
-    if (savedLang) setLang(savedLang);
-    setMounted(true);
+    if (savedLang === 'th' || savedLang === 'en') setLang(savedLang);
   }, []);
 
   const toggleLang = () => {

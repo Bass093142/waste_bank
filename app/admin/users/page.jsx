@@ -6,7 +6,7 @@ import { Pagination } from '@/app/components/ui/Pagination';
 import {
   Edit2, Upload, User, ShieldCheck, Ban, Star, Search,
   QrCode, Weight, ChevronDown, Loader2, CheckCircle2,
-  Leaf, X, Camera, Plus, Send, ScanLine
+  Leaf, X, XCircle, Camera, Plus, Send, ScanLine
 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { toast } from 'sonner';
@@ -256,15 +256,49 @@ export default function AdminUsers() {
     setSaving(true);
     try {
       const wt = wasteTypes.find(w => w.name === selectedType);
-      const pointsEarned = Math.round(Number(weightKg) * (wt?.points_per_kg || 0));
       const co2Reduced = (Number(weightKg) * Number(wt?.co2_factor || 0)).toFixed(3);
-      const newTotal = depositUser.points + pointsEarned;
+      let staffId = null;
+      try {
+        const localAdmin = JSON.parse(localStorage.getItem('waste_bank_user') || '{}');
+        staffId = localAdmin?.id || null;
+      } catch {}
 
-      await supabase.from('deposit_stats').insert([{ user_id: depositUser.id, deposit_date: new Date().toISOString().split('T')[0], weight_kg: Number(weightKg), waste_type: selectedType }]);
-      await supabase.from('point_history').insert([{ user_id: depositUser.id, points: pointsEarned, type: 'add', description: `ฝากขยะ ${selectedType} ${weightKg} กก.` }]);
-      await supabase.from('users').update({ points: newTotal }).eq('id', depositUser.id);
+      let pointsEarned = Math.round(Number(weightKg) * (wt?.points_per_kg || 0));
+      let newTotal = depositUser.points + pointsEarned;
+      let amountThb = 0;
+      let docNo = '';
 
-      setDepositResult({ pointsEarned, newTotal, co2Reduced, wasteType: selectedType, weightKg: Number(weightKg) });
+      let usedRpc = false;
+      if (wt?.id) {
+        try {
+          const apiRes = await fetch('/api/admin/deposit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              userId: depositUser.id,
+              staffId,
+              wasteTypeId: wt.id,
+              weight: Number(weightKg),
+            }),
+          });
+          const apiJson = await apiRes.json();
+          if (apiRes.ok && apiJson?.ok && apiJson?.data) {
+            usedRpc = true;
+            pointsEarned = Number(apiJson.data.points_earned ?? pointsEarned);
+            newTotal = Number(apiJson.data.new_points ?? newTotal);
+            amountThb = Number(apiJson.data.amount_thb ?? 0);
+            docNo = apiJson.data.doc_no || '';
+          }
+        } catch {}
+      }
+
+      if (!usedRpc) {
+        await supabase.from('deposit_stats').insert([{ user_id: depositUser.id, deposit_date: new Date().toISOString().split('T')[0], weight_kg: Number(weightKg), waste_type: selectedType }]);
+        await supabase.from('point_history').insert([{ user_id: depositUser.id, points: pointsEarned, type: 'add', description: `ฝากขยะ ${selectedType} ${weightKg} กก.` }]);
+        await supabase.from('users').update({ points: newTotal }).eq('id', depositUser.id);
+      }
+
+      setDepositResult({ pointsEarned, newTotal, amountThb, docNo, co2Reduced, wasteType: selectedType, weightKg: Number(weightKg) });
       setDepositStep('done');
 
       setLineStatus('sending');
@@ -311,7 +345,7 @@ export default function AdminUsers() {
               placeholder={t('searchUsersPlaceholder')}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-9 pr-8 py-2.5 text-sm font-bold border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900 outline-none focus:ring-2 focus:ring-green-500/20 focus:border-green-500 transition-all text-slate-700 dark:text-slate-200 placeholder:text-slate-400"
+              className="w-full min-h-[44px] pl-9 pr-8 py-2.5 text-sm font-bold border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900 outline-none focus:ring-2 focus:ring-green-500/20 focus:border-green-500 transition-all text-slate-700 dark:text-slate-200 placeholder:text-slate-400"
             />
             {searchTerm && (
               <button onClick={() => setSearchTerm('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
@@ -320,11 +354,11 @@ export default function AdminUsers() {
             )}
           </div>
           {/* Gender + Status dropdowns — เปลี่ยนภาษาตาม lang */}
-          <div className="flex gap-2">
+          <div className="grid grid-cols-2 sm:flex gap-2">
             <select
               value={filterGender}
               onChange={(e) => setFilterGender(e.target.value)}
-              className="px-3 py-2.5 text-sm font-bold border border-slate-200 dark:border-slate-800 rounded-xl outline-none bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 cursor-pointer transition-colors"
+              className="min-h-[44px] px-3 py-2.5 text-sm font-bold border border-slate-200 dark:border-slate-800 rounded-xl outline-none bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 cursor-pointer transition-colors"
             >
               <option value="all">{t('allGenders')}</option>
               <option value="male">{t('male')}</option>
@@ -334,7 +368,7 @@ export default function AdminUsers() {
             <select
               value={filterStatus}
               onChange={(e) => setFilterStatus(e.target.value)}
-              className="px-3 py-2.5 text-sm font-bold border border-slate-200 dark:border-slate-800 rounded-xl outline-none bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 cursor-pointer transition-colors"
+              className="min-h-[44px] px-3 py-2.5 text-sm font-bold border border-slate-200 dark:border-slate-800 rounded-xl outline-none bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 cursor-pointer transition-colors"
             >
               <option value="all">{t('allStatuses')}</option>
               <option value="active">{t('activeStatus')}</option>
@@ -367,15 +401,15 @@ export default function AdminUsers() {
                   key={user.id}
                   className={`flex items-center gap-4 p-4 bg-background border rounded-2xl relative group hover:shadow-lg transition-all duration-300 border-border/50 ${user.status === 'banned' ? 'bg-red-50/50 dark:bg-red-900/10 border-red-200 dark:border-red-900 opacity-80' : ''}`}
                 >
-                  <div className="absolute top-3 right-3 flex gap-1.5 sm:opacity-0 group-hover:opacity-100 transition-all z-10">
+                  <div className="absolute top-3 right-3 flex gap-1.5 z-10">
                     <button
                       onClick={() => { setDepositUser(user); setDepositStep('form'); setSelectedType(''); setWeightKg(''); setDepositResult(null); setLineStatus(''); setIsDepositOpen(true); }}
-                      className="p-2 bg-white dark:bg-slate-800 shadow-md border dark:border-slate-700 rounded-lg text-green-600 dark:text-green-400 hover:bg-green-50 dark:hover:bg-green-900/20 transition-colors"
+                      aria-label={t('addPointsTitle')} className="min-w-[40px] min-h-[40px] flex items-center justify-center bg-white dark:bg-slate-800 shadow-sm border dark:border-slate-700 rounded-xl text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-900/20 transition-colors cursor-pointer"
                       title={t('addPointsTitle')}
                     >
                       <Plus className="w-4 h-4" />
                     </button>
-                    <button onClick={() => openForm(user)} className="p-2 bg-white dark:bg-slate-800 shadow-md border dark:border-slate-700 rounded-lg text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors" title={t('editTitle')}>
+                    <button onClick={() => openForm(user)} aria-label={t('editTitle')} className="min-w-[40px] min-h-[40px] flex items-center justify-center bg-white dark:bg-slate-800 shadow-sm border dark:border-slate-700 rounded-xl text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors cursor-pointer" title={t('editTitle')}>
                       <Edit2 className="w-4 h-4" />
                     </button>
                   </div>
@@ -390,7 +424,7 @@ export default function AdminUsers() {
                     )}
                   </div>
 
-                  <div className="flex-1 min-w-0">
+                  <div className="flex-1 min-w-0 pr-20">
                     <div className="flex items-center gap-1.5 mb-0.5">
                       <h4 className="font-black text-sm md:text-base truncate text-foreground leading-none">
                         {user.firstname || user.username}
@@ -454,7 +488,7 @@ export default function AdminUsers() {
                   </div>
                 )}
                 <div className="border-t border-slate-200 dark:border-slate-800 pt-4 space-y-2">
-                  <div className="flex gap-2">
+                  <div className="grid grid-cols-2 sm:flex gap-2">
                     <input
                       type="text" placeholder={t('userIdPlaceholder')} value={manualUserId}
                       onChange={e => setManualUserId(e.target.value)}
@@ -491,7 +525,7 @@ export default function AdminUsers() {
                       : <User className="w-6 h-6 text-green-600 dark:text-green-400" />
                     }
                   </div>
-                  <div className="flex-1 min-w-0">
+                  <div className="flex-1 min-w-0 pr-20">
                     <p className="font-black text-slate-800 dark:text-white truncate">{depositUser.firstname} {depositUser.lastname}</p>
                   </div>
                   <div className="text-right shrink-0">
@@ -523,7 +557,7 @@ export default function AdminUsers() {
                       
                       <canvas ref={canvasRef} className="hidden" />
 
-                      <div className="flex gap-2">
+                      <div className="grid grid-cols-2 sm:flex gap-2">
                         <button 
                           onClick={captureAndAnalyze}
                           disabled={isAiAnalyzing}
@@ -553,7 +587,7 @@ export default function AdminUsers() {
                             : 'bg-red-50 border-red-200 dark:bg-red-900/20 dark:border-red-800'
                         }`}>
                           <div className="flex items-center gap-2">
-                            <span className="text-lg">{aiResult.isMatch ? '✅' : '❌'}</span>
+                            {aiResult.isMatch ? <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" aria-hidden="true" /> : <XCircle className="w-5 h-5 text-red-600 dark:text-red-400 shrink-0" aria-hidden="true" />}
                             <p className={`text-sm font-black ${aiResult.isMatch ? 'text-green-700 dark:text-green-400' : 'text-red-700 dark:text-red-400'}`}>
                               {aiResult.isMatch
                                 ? `${t('foundWaste')} ${aiResult.category}`
@@ -642,6 +676,22 @@ export default function AdminUsers() {
                   <span className="font-bold text-slate-500 dark:text-slate-400 text-sm">{t('typeWeight')}</span>
                   <span className="font-black text-slate-700 dark:text-white">{depositResult.wasteType} {depositResult.weightKg} {t('kg')}</span>
                 </div>
+                <div className="flex justify-between items-center py-3 border-b border-slate-100 dark:border-slate-800">
+                  <span className="font-bold text-slate-500 dark:text-slate-400 text-sm">คะแนนที่ได้รับ</span>
+                  <span className="font-black text-emerald-600 dark:text-emerald-400 tabular-nums">+{Number(depositResult.pointsEarned || 0).toLocaleString()}</span>
+                </div>
+                {Number(depositResult.amountThb) > 0 && (
+                  <div className="flex justify-between items-center py-3 border-b border-slate-100 dark:border-slate-800">
+                    <span className="font-bold text-slate-500 dark:text-slate-400 text-sm">ยอดเงินสะสมที่ได้รับ</span>
+                    <span className="font-black text-lime-600 dark:text-lime-400 tabular-nums">+{Number(depositResult.amountThb).toLocaleString('th-TH', { minimumFractionDigits: 2 })} บาท</span>
+                  </div>
+                )}
+                {depositResult.docNo && (
+                  <div className="flex justify-between items-center py-2 text-xs text-slate-500 dark:text-slate-400">
+                    <span>เลขที่เอกสาร</span>
+                    <span className="font-mono font-bold">{depositResult.docNo}</span>
+                  </div>
+                )}
                 <div className="grid grid-cols-2 gap-3 pt-2">
                   <button
                     onClick={() => { setDepositUser(null); setDepositStep('scan'); setDepositResult(null); setLineStatus(''); setSelectedType(''); setWeightKg(''); }}

@@ -221,7 +221,7 @@ export default function AdminWasteTypes() {
                   className="bg-card border border-border/50 rounded-2xl sm:rounded-[2rem] p-3 sm:p-4 lg:p-5 relative group hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-1"
                 >
                   {/* ปุ่มแก้ไข/ลบ */}
-                  <div className="absolute top-2 right-2 sm:top-3 sm:right-3 flex gap-1.5 sm:gap-2 opacity-100 sm:opacity-0 group-hover:opacity-100 transition-all z-10">
+                  <div className="absolute top-2 right-2 sm:top-3 sm:right-3 flex gap-1.5 sm:gap-2 opacity-100 transition-all z-10">
                     <button
                       onClick={() => openForm(waste)}
                       className="p-1.5 sm:p-2 bg-card/90 dark:bg-slate-800/90 shadow-md border border-border rounded-lg text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-colors"

@@ -184,7 +184,7 @@ export default function LoginPage() {
       if (user.password !== hashed) throw new Error(t('errLoginPassword'));
       if (user.status === 'banned') throw new Error(t('errLoginBanned'));
       localStorage.setItem('waste_bank_user', JSON.stringify(user));
-      router.push(user.role === 'admin' ? '/admin' : '/user');
+      router.push(['admin', 'staff'].includes(user.role) ? '/admin' : '/user');
     } catch (err) { setErrMsg(err.message); }
     finally { setLoading(false); }
   };

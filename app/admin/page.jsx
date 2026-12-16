@@ -505,7 +505,7 @@ export default function AdminDashboard() {
       {/* Chat Window */}
       {isChatOpen && (
         <div
-          className={`fixed z-50 bottom-24 right-6 w-[320px] sm:w-[380px] bg-white dark:bg-slate-900 shadow-2xl rounded-2xl flex flex-col overflow-hidden transition-all duration-300 ${isSpeaking ? 'speaking-border' : 'border border-slate-200 dark:border-slate-800'}`}
+          className={`fixed z-40 bottom-40 lg:bottom-24 right-3 sm:right-6 w-[calc(100vw-1.5rem)] sm:w-[380px] bg-white dark:bg-slate-900 shadow-2xl rounded-2xl flex flex-col overflow-hidden transition-all duration-300 ${isSpeaking ? 'speaking-border' : 'border border-slate-200 dark:border-slate-800'}`}
           style={{ height: '500px' }}
         >
           {/* ── History sidebar ── */}
@@ -699,7 +699,7 @@ export default function AdminDashboard() {
       )}
 
       {/* ── Floating Toggle Button ── */}
-      <div className="fixed bottom-6 right-6 z-50">
+      <div className="fixed bottom-24 lg:bottom-6 right-4 lg:right-6 z-40">
         <button
           onClick={() => isChatOpen ? closeChatWindow() : setIsChatOpen(true)}
           className={`relative p-4 rounded-full shadow-2xl flex items-center justify-center transition-all duration-200 border-4 border-white dark:border-slate-800 hover:scale-110 active:scale-95 ${isChatOpen ? 'bg-slate-600 dark:bg-slate-700 hover:bg-slate-500' : 'bg-slate-800 dark:bg-emerald-600 hover:bg-slate-700'} text-white ${isSpeaking ? 'speaking-float' : ''}`}
