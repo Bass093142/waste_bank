@@ -427,8 +427,8 @@ export function PixelTreeStage({
             >
               <PixelSlimeCanvas
                 config={slimeConfig}
-                pxSize={3}
-                happy={isWatering || plantHappy}
+                size={68}
+                isWatering={isWatering || plantHappy}
               />
 
               {/* Pixel Watering Stream from Slime to Tree */}

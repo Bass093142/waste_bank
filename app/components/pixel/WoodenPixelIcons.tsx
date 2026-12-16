@@ -388,6 +388,7 @@ export const WOODEN_ICON_GRIDS: Record<WoodenIconName, string[]> = {
 interface WoodenPixelIconProps {
   name: WoodenIconName;
   size?: number;
+  pxSize?: number;
   tone?: WoodTone;
   bounce?: boolean;
   className?: string;
@@ -396,10 +397,12 @@ interface WoodenPixelIconProps {
 export function WoodenPixelIcon({
   name,
   size = 2,
+  pxSize,
   tone = 'oak',
   bounce = true,
   className = '',
 }: WoodenPixelIconProps) {
+  const effectiveSize = pxSize ?? size;
   const boxShadow = useMemo(() => {
     const grid = WOODEN_ICON_GRIDS[name] || WOODEN_ICON_GRIDS.leaf;
     const palette = WOOD_PALETTES[tone] || WOOD_PALETTES.oak;
@@ -409,22 +412,22 @@ export function WoodenPixelIcon({
       for (let x = 0; x < row.length; x++) {
         const ch = row[x];
         if (ch !== '.' && palette[ch]) {
-          shadows.push(`${x * size}px ${y * size}px 0 0 ${palette[ch]}`);
+          shadows.push(`${x * effectiveSize}px ${y * effectiveSize}px 0 0 ${palette[ch]}`);
         }
       }
     }
     return shadows.join(', ');
-  }, [name, size, tone]);
+  }, [name, effectiveSize, tone]);
 
   return (
     <span
       aria-hidden="true"
       className={`relative inline-block shrink-0 pixel-art-crisp ${bounce ? 'g2v-px-hover-bounce' : ''} ${className}`}
-      style={{ width: size * 16, height: size * 16 }}
+      style={{ width: effectiveSize * 16, height: effectiveSize * 16 }}
     >
       <span
         className="block absolute top-0 left-0 bg-transparent"
-        style={{ width: size, height: size, boxShadow }}
+        style={{ width: effectiveSize, height: effectiveSize, boxShadow }}
       />
     </span>
   );
