@@ -1,5 +1,5 @@
 "use client";
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
 
 type Language = 'th' | 'en';
 
@@ -671,35 +671,68 @@ const translations = {
   },
 };
 
+type TranslationKey = keyof typeof translations['th'];
+
 interface LanguageContextType {
   lang: Language;
+  setLang: (lang: Language) => void;
   toggleLang: () => void;
-  t: (key: keyof typeof translations['th']) => string;
+  t: (key: TranslationKey) => string;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLang] = useState<Language>('th');
+  const [lang, setLangState] = useState<Language>('th');
 
   useEffect(() => {
-    const savedLang = localStorage.getItem('app_lang') as Language;
-    if (savedLang === 'th' || savedLang === 'en') setLang(savedLang);
+    try {
+      const savedLang = localStorage.getItem('app_lang');
+      if (savedLang === 'th' || savedLang === 'en') {
+        setLangState(savedLang);
+      }
+    } catch {
+      // Ignore storage access errors (e.g. restricted/private contexts)
+    }
   }, []);
 
-  const toggleLang = () => {
-    const newLang = lang === 'th' ? 'en' : 'th';
-    setLang(newLang);
-    localStorage.setItem('app_lang', newLang);
-  };
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
 
-  const t = (key: keyof typeof translations['th']): string => {
-    return translations[lang][key] || key;
-  };
+  const setLang = useCallback((nextLang: Language) => {
+    setLangState(nextLang);
+    try {
+      localStorage.setItem('app_lang', nextLang);
+    } catch {
+      // Ignore storage access errors
+    }
+  }, []);
+
+  const toggleLang = useCallback(() => {
+    setLangState((prev) => {
+      const nextLang: Language = prev === 'th' ? 'en' : 'th';
+      try {
+        localStorage.setItem('app_lang', nextLang);
+      } catch {
+        // Ignore storage access errors
+      }
+      return nextLang;
+    });
+  }, []);
+
+  const t = useCallback((key: TranslationKey): string => {
+    return translations[lang][key] ?? translations.th[key] ?? key;
+  }, [lang]);
+
+  const value = useMemo(
+    () => ({ lang, setLang, toggleLang, t }),
+    [lang, setLang, toggleLang, t]
+  );
 
   return (
-    <LanguageContext.Provider value={{ lang, toggleLang, t }}>
-      <div suppressHydrationWarning>{children}</div>
+    <LanguageContext.Provider value={value}>
+      {children}
     </LanguageContext.Provider>
   );
 }
